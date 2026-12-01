@@ -1,0 +1,16 @@
+[package]
+name = "lc-render"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+lc-container = { path = "../lc-container" }
+lc-model = { path = "../lc-model" }
+
+[dev-dependencies]
+lc-fixtures = { path = "../lc-fixtures" }

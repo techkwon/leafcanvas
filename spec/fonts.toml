@@ -1,0 +1,14 @@
+# 문서 글꼴은 이 표의 안전한 정적 CSS 스택으로만 바꾼다. 글꼴 파일은 배포하지 않는다.
+default = ['Malgun Gothic', 'Noto Sans KR', 'sans-serif']
+[[font]]
+name = 'AppleSDGothicNeo-Regular'
+stack = ['Malgun Gothic', 'Noto Sans KR', 'sans-serif']
+[[font]]
+name = 'Helvetica'
+stack = ['Arial', 'Malgun Gothic', 'Noto Sans KR', 'sans-serif']
+[[font]]
+name = 'Arial'
+stack = ['Arial', 'Malgun Gothic', 'Noto Sans KR', 'sans-serif']
+[[font]]
+name = 'Times New Roman'
+stack = ['Times New Roman', 'Malgun Gothic', 'Noto Sans KR', 'serif']

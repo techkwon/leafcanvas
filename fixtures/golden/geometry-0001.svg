@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-41.2 -31.333333333333332 601.1583463179046 257.7349377379717" width="601.1583463179046pt" height="257.7349377379717pt">
+<g data-lc-id="100" data-lc-locked="true" data-lc-order="listed" transform="matrix(1 0 0 1 -40 -30)">
+<path transform="matrix(1.2 0 0 1.3333333333333333 0 0)" d="M 0 0 L 100 0 Q 100 20 80 50 C 60 60 20 60 0 50 Z" fill="rgb(63.75 127.5 191.25)" fill-opacity="0.800000011920929" stroke="rgb(63.75 127.5 191.25)" stroke-opacity="0.800000011920929" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g data-lc-id="101" data-lc-locked="true" data-lc-order="listed" transform="matrix(-1 0 0 1 240 -30)">
+<path transform="matrix(1.2 0 0 1.3333333333333333 0 0)" d="M 10 0 H 90 Q 100 0 100 10 V 50 Q 100 60 90 60 H 10 Q 0 60 0 50 V 10 Q 0 0 10 0 Z" fill="rgb(63.75 127.5 191.25)" fill-opacity="0.800000011920929" stroke="rgb(63.75 127.5 191.25)" stroke-opacity="0.800000011920929" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g data-lc-id="200" data-lc-locked="true" data-lc-order="listed" transform="matrix(0.9659258262890683 0.25881904510252074 -0.25881904510252074 0.9659258262890683 12.397212226756729 85.83382424228603)">
+<g data-lc-id="201" data-lc-locked="true" data-lc-order="listed" transform="matrix(0.9659258262890683 -0.25881904510252074 0.25881904510252074 0.9659258262890683 21.69168861855507 56.892109654588516)">
+<g data-lc-id="103" data-lc-locked="true" data-lc-order="listed" transform="matrix(0.00000000000000006123233995736766 1 -1 0.00000000000000006123233995736766 540 -50)">
+<path transform="matrix(1.2 0 0 1.3333333333333333 0 0)" d="M 0 19.79999989271164 H 65 V 0 L 100 30 L 65 60 V 40.20000010728836 H 0 Z" fill="rgb(63.75 127.5 191.25)" fill-opacity="0.800000011920929" stroke="rgb(63.75 127.5 191.25)" stroke-opacity="0.800000011920929" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g data-lc-id="102" data-lc-locked="true" data-lc-order="unresolved" transform="matrix(1 0 0 -1 280 50)">
+<path transform="matrix(1.2 0 0 1.3333333333333333 0 0)" d="M 8 0 H 92 Q 100 0 100 8 V 52 Q 100 60 92 60 H 56 L 50 90 L 44 60 H 8 Q 0 60 0 52 V 8 Q 0 0 8 0 Z" fill="rgb(63.75 127.5 191.25)" fill-opacity="0.800000011920929" stroke="rgb(63.75 127.5 191.25)" stroke-opacity="0.800000011920929" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+</g>
+</g>
+</svg>

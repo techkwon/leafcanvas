@@ -1,0 +1,23 @@
+/samples/
+*.numbers
+!fixtures/**/*.numbers
+*.pages
+!fixtures/**/*.pages
+*.key
+!fixtures/**/*.key
+*.numbers.zip
+__pycache__/
+target/
+node_modules/
+dist/
+dist-desktop/
+/l4-kit/
+
+/apps/ui/generated/
+
+/apps/desktop/src-tauri/gen/
+# Local research scripts (use numbers-parser at run time). Not part of the repository (2026-11-26).
+/tools/research/
+
+# Agent runtime state
+/.omx/

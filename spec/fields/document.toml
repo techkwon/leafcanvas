@@ -1,0 +1,163 @@
+[[message]]
+name = "document_root"
+doc = "문서의 시트 참조 목록"
+type_id = 1
+[[message.field]]
+number = 1
+wire = "len"
+kind = "ref"
+repeated = true
+name = "sheets"
+doc = "문서 순서의 시트 참조"
+evidence = ["E-0003"]
+
+[[message]]
+name = "sheet_root"
+doc = "시트의 최상위 그리기 객체"
+type_id = 2
+[[message.field]]
+number = 1
+wire = "len"
+kind = "string"
+repeated = false
+name = "name"
+doc = "시트 이름 글"
+evidence = ["E-0019"]
+[[message.field]]
+number = 2
+wire = "len"
+kind = "ref"
+repeated = true
+name = "drawables"
+doc = "앞에서 뒤로 보존할 객체 참조"
+evidence = ["E-0003"]
+
+# E-0017: 문서·발표의 가림 참조 관측. 번호 충돌이 있으므로 종류 문맥 안에서만 쓴다.
+[[constant]]
+name = "view_deck_root_type"
+value = 1
+doc = "발표 확장자와 구조를 함께 검사할 루트 후보 번호"
+evidence = ["E-0017"]
+[[constant]]
+name = "view_deck_type"
+value = 2
+doc = "발표 루트가 가리키는 본체 후보 번호"
+evidence = ["E-0017"]
+[[constant]]
+name = "view_list_type"
+value = 4
+doc = "발표 본체의 순서 목록 후보 번호"
+evidence = ["E-0017"]
+[[constant]]
+name = "view_slide_type"
+value = 5
+doc = "공통 그리기 객체 참조를 담은 발표 캔버스 후보 번호"
+evidence = ["E-0017"]
+
+[[message]]
+name = "view_word_root"
+type_id = 10000
+doc = "읽기 전용 문서 루트의 관측된 참조"
+[[message.field]]
+number = 3
+wire = "len"
+kind = "ref"
+repeated = false
+name = "layout"
+doc = "쪽 배치 후보 객체. 관측 본문은 비어 있어 쪽 수를 추론하지 않는다"
+evidence = ["E-0017"]
+[[message.field]]
+number = 4
+wire = "len"
+kind = "ref"
+repeated = false
+name = "body"
+doc = "공통 글 저장소를 가리키는 본문 참조"
+evidence = ["E-0017"]
+[[message.field]]
+number = 20
+wire = "len"
+kind = "ref"
+repeated = false
+name = "flow"
+doc = "같은 본문 저장소를 가리키는 흐름 후보 객체"
+evidence = ["E-0017"]
+
+[[message]]
+name = "view_word_flow"
+type_id = 10015
+doc = "읽기 전용 본문 흐름 후보. 정확한 줄·쪽 나눔은 미해석"
+[[message.field]]
+number = 1
+wire = "len"
+kind = "ref"
+repeated = false
+name = "body"
+doc = "루트의 본문 참조와 같은 글 저장소"
+evidence = ["E-0017"]
+
+[[message]]
+name = "view_word_layout"
+type_id = 10010
+doc = "두 실제 문서에서 빈 메시지로 관측한 쪽 배치 후보. 필드는 추가하지 않음"
+
+# 형식 번호 1·2는 기존 스프레드시트와 겹친다. 독립 type_id 선언 대신 위 상수를 쓴다.
+[[message]]
+name = "view_deck_root"
+doc = "발표 종류 문맥의 루트"
+[[message.field]]
+number = 2
+wire = "len"
+kind = "ref"
+repeated = false
+name = "deck"
+doc = "발표 본체 참조"
+evidence = ["E-0017"]
+
+[[message]]
+name = "view_deck"
+doc = "발표 본체의 순서 봉투"
+[[message.field]]
+number = 3
+wire = "len"
+kind = "message:view_deck_order"
+repeated = false
+name = "order"
+doc = "발표 순서 목록 참조를 감싼 메시지"
+evidence = ["E-0017"]
+
+[[message]]
+name = "view_deck_order"
+doc = "발표 순서 참조 봉투"
+[[message.field]]
+number = 2
+wire = "len"
+kind = "ref"
+repeated = false
+name = "list"
+doc = "주 발표 목록 후보 참조. 테마 목록과 구분한다"
+evidence = ["E-0017"]
+
+[[message]]
+name = "view_slide_list"
+doc = "발표 목록 후보의 원래 순서 참조"
+[[message.field]]
+number = 2
+wire = "len"
+kind = "ref"
+repeated = true
+name = "slides"
+doc = "슬라이드 후보 객체 목록. 하위 목록과 마스터의 의미는 미해석"
+evidence = ["E-0017"]
+
+[[message]]
+name = "view_slide"
+doc = "발표 캔버스 후보의 공통 객체 참조"
+[[message.field]]
+number = 7
+wire = "len"
+kind = "ref"
+repeated = true
+name = "drawables"
+doc = "원래 순서의 공통 객체 후보 참조. 중복 별칭 목록은 합치지 않는다"
+evidence = ["E-0017"]

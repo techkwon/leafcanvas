@@ -1,0 +1,6 @@
+{
+  "identifier": "main",
+  "description": "기기 내부 문서 창의 경로 알림만 허용합니다.",
+  "windows": ["main"],
+  "permissions": ["core:event:allow-listen", "core:event:allow-unlisten"]
+}

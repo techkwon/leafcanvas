@@ -1,0 +1,22 @@
+[package]
+name = "lc-edit"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+lc-legacy = { path = "../lc-legacy" }
+crc32fast = "1.4"
+lc-container = { path = "../lc-container" }
+lc-model = { path = "../lc-model" }
+lc-schema = { path = "../lc-schema" }
+lc-wire = { path = "../lc-wire" }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+[dev-dependencies]
+lc-fixtures = { path = "../lc-fixtures" }

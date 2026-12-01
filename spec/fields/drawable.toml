@@ -1,0 +1,45 @@
+[[message]]
+name = "shape_item"
+doc = "글상자와 도형을 포함하는 그림 객체"
+type_id = 2011
+
+[[message]]
+name = "image_item"
+doc = "이미지와 웹 비디오 포스터 객체"
+type_id = 3005
+
+[[message]]
+name = "media_item"
+doc = "동영상 또는 소리 객체"
+type_id = 3007
+
+[[message]]
+name = "group_item"
+doc = "묶음 객체"
+type_id = 3008
+[[message.field]]
+number = 2
+wire = "len"
+kind = "ref"
+repeated = true
+name = "children"
+doc = "묶음 자식 순서"
+evidence = ["E-0003"]
+[[message.field]]
+number = 100
+wire = "len"
+kind = "bytes"
+repeated = false
+name = "ink"
+doc = "기존 자유 그리기 묶음 확장(해석은 후속 단계)"
+evidence = ["E-0003"]
+
+[[message]]
+name = "table_item"
+doc = "표 객체"
+type_id = 6000
+
+[[message]]
+name = "chart_item"
+type_id = 5021
+doc = "차트 객체(이번 버전에서 자리 표시)"

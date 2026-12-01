@@ -1,0 +1,53 @@
+[package]
+name = "leafcanvas-desktop"
+version = "0.1.0"
+edition = "2024"
+publish = false
+license = "MIT OR Apache-2.0"
+build = "build.rs"
+
+# The shell has its own dependency lock and target: web/CLI checks do not
+# require a Windows SDK. Its checks are mandatory separately, not skipped.
+[workspace]
+
+[[bin]]
+name = "leafcanvas"
+path = "src/main.rs"
+
+[dependencies]
+tauri = { version = "2", features = ["unstable"] }
+tauri-plugin-dialog = "2"
+lc-wasm = { path = "../../../crates/lc-wasm" }
+lc-container = { path = "../../../crates/lc-container" }
+serde_json = { version = "1.0", features = ["raw_value"] }
+
+[target.'cfg(windows)'.dependencies]
+webview2-com = "=0.38.2"
+windows = { version = "=0.61.3", features = ["Win32_Storage_FileSystem", "Win32_System_Com", "Win32_UI_Controls", "Win32_UI_HiDpi", "Win32_UI_Input_KeyboardAndMouse", "Win32_UI_Shell_Common", "Win32_UI_WindowsAndMessaging"] }
+base64 = "0.22"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[lints.rust]
+unsafe_code = "deny"
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+
+[profile.release]
+lto = true
+opt-level = "s"
+strip = true
+panic = "abort"
+codegen-units = 1
+
+[patch.crates-io]
+option-ext = { path = "../vendor/option-ext" }
+tauri-utils = { path = "../vendor/tauri-utils" }
+
+[dev-dependencies]
+html5ever = "0.38"
+tauri-utils = { path = "../vendor/tauri-utils", features = ["html-manipulation-2"] }

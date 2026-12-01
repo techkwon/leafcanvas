@@ -1,0 +1,15 @@
+[package]
+name = "lc-fixtures"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[dependencies]
+lc-schema = { path = "../lc-schema" }
+lc-container = { path = "../lc-container" }
+crc32fast = "1.4"
+miniz_oxide = "0.8"
+
+[lints]
+workspace = true

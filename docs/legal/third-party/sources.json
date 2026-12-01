@@ -1,0 +1,82 @@
+[
+  {
+    "name": "alloc-stdlib",
+    "version": "0.2.2",
+    "file": "alloc-stdlib-0.2.2.txt",
+    "url": "https://raw.githubusercontent.com/dropbox/rust-alloc-no-stdlib/6032b6a9b20e03737135c55a0270ccffcc1438ef/LICENSE",
+    "commit": "6032b6a9b20e03737135c55a0270ccffcc1438ef",
+    "sha256": "c0c56f26d9c051cac4d200c34c84e7ae9aaa853e01a982a1df08b09931e518ae"
+  },
+  {
+    "name": "tauri-plugin",
+    "version": "2.6.2",
+    "file": "tauri-plugin-2.6.2.txt",
+    "url": "https://raw.githubusercontent.com/tauri-apps/tauri/499df79be65ef8c0670abc0207cd9e37b55d8491/LICENSE_MIT",
+    "commit": "499df79be65ef8c0670abc0207cd9e37b55d8491",
+    "sha256": "9dd42ea92cff2ede5cd477cbfcce051b2d0115c0ac7f368ee88cb545055dff1d"
+  },
+  {
+    "name": "unic-char-property",
+    "version": "0.9.0",
+    "file": "unic-char-property-0.9.0.txt",
+    "url": "https://raw.githubusercontent.com/open-i18n/rust-unic/5878605364af97a3358368a6eaef02104af2e016/LICENSE-MIT",
+    "commit": "5878605364af97a3358368a6eaef02104af2e016",
+    "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+  },
+  {
+    "name": "unic-char-range",
+    "version": "0.9.0",
+    "file": "unic-char-range-0.9.0.txt",
+    "url": "https://raw.githubusercontent.com/open-i18n/rust-unic/5878605364af97a3358368a6eaef02104af2e016/LICENSE-MIT",
+    "commit": "5878605364af97a3358368a6eaef02104af2e016",
+    "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+  },
+  {
+    "name": "unic-common",
+    "version": "0.9.0",
+    "file": "unic-common-0.9.0.txt",
+    "url": "https://raw.githubusercontent.com/open-i18n/rust-unic/5878605364af97a3358368a6eaef02104af2e016/LICENSE-MIT",
+    "commit": "5878605364af97a3358368a6eaef02104af2e016",
+    "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+  },
+  {
+    "name": "unic-ucd-ident",
+    "version": "0.9.0",
+    "file": "unic-ucd-ident-0.9.0.txt",
+    "url": "https://raw.githubusercontent.com/open-i18n/rust-unic/8a6ce83063d90b91ae2ce59eddb803edd393fca9/LICENSE-MIT",
+    "commit": "8a6ce83063d90b91ae2ce59eddb803edd393fca9",
+    "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+  },
+  {
+    "name": "unic-ucd-version",
+    "version": "0.9.0",
+    "file": "unic-ucd-version-0.9.0.txt",
+    "url": "https://raw.githubusercontent.com/open-i18n/rust-unic/5878605364af97a3358368a6eaef02104af2e016/LICENSE-MIT",
+    "commit": "5878605364af97a3358368a6eaef02104af2e016",
+    "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+  },
+  {
+    "name": "webview2-com",
+    "version": "0.38.2",
+    "file": "webview2-com-0.38.2.txt",
+    "url": "https://raw.githubusercontent.com/wravery/webview2-rs/b74dc5e2b394044bea5191052868ce7a106c202c/LICENSE",
+    "commit": "b74dc5e2b394044bea5191052868ce7a106c202c",
+    "sha256": "0dcf41516e608bbcb6cdc5229feb7b86fe4a643b85e7df251133c93408fdac73"
+  },
+  {
+    "name": "webview2-com-macros",
+    "version": "0.8.1",
+    "file": "webview2-com-macros-0.8.1.txt",
+    "url": "https://raw.githubusercontent.com/wravery/webview2-rs/dffa41a8a46d3f5565eefbff2de57d38d399f158/LICENSE",
+    "commit": "dffa41a8a46d3f5565eefbff2de57d38d399f158",
+    "sha256": "0dcf41516e608bbcb6cdc5229feb7b86fe4a643b85e7df251133c93408fdac73"
+  },
+  {
+    "name": "webview2-com-sys",
+    "version": "0.38.2",
+    "file": "webview2-com-sys-0.38.2.txt",
+    "url": "https://raw.githubusercontent.com/wravery/webview2-rs/b74dc5e2b394044bea5191052868ce7a106c202c/LICENSE",
+    "commit": "b74dc5e2b394044bea5191052868ce7a106c202c",
+    "sha256": "0dcf41516e608bbcb6cdc5229feb7b86fe4a643b85e7df251133c93408fdac73"
+  }
+]

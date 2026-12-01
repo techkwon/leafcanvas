@@ -1,0 +1,32 @@
+[package]
+name = "lc-cli"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "leafcanvas"
+path = "src/main.rs"
+
+[lints]
+workspace = true
+
+[features]
+default = ["codecs"]
+codecs = ["dep:lc-codecs"]
+
+[dependencies]
+lc-codecs = { path = "../lc-codecs", optional = true }
+lc-legacy = { path = "../lc-legacy" }
+lc-edit = { path = "../lc-edit" }
+lc-render = { path = "../lc-render" }
+lc-wire = { path = "../lc-wire" }
+lc-model = { path = "../lc-model" }
+sha2 = "0.10"
+lc-container = { path = "../lc-container" }
+serde_json = "1.0"
+
+[dev-dependencies]
+png = "0.18"
+lc-fixtures = { path = "../lc-fixtures" }

@@ -1,0 +1,24 @@
+[package]
+name = "lc-legacy"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+lc-container = { path = "../lc-container" }
+lc-model = { path = "../lc-model" }
+miniz_oxide = "0.8"
+serde_json = "1"
+sha2 = "0.10"
+crc32fast = "1.4"
+
+[build-dependencies]
+toml = "0.9"
+
+[dev-dependencies]
+lc-fixtures = { path = "../lc-fixtures" }
+toml = "0.9"

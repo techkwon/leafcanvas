@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-40 -16 261 106" width="261pt" height="106pt">
+<metadata>추정 보기</metadata>
+<g data-lc-id="103" data-lc-locked="false" data-lc-order="listed" transform="matrix(1 0 0 1 -40 30)">
+<g data-lc-status="direct" data-lc-kind="PNG" data-lc-media="lcmedia:1">
+<image href="lcmedia:1" width="120" height="60" preserveAspectRatio="none"/>
+</g>
+</g>
+<g data-lc-id="104" data-lc-locked="false" data-lc-order="listed" transform="matrix(1 0 0 1 100 -15)">
+<path transform="matrix(1 0 0 1 0 0)" d="M 0 0 H 120 Q 120 0 120 0 V 60 Q 120 60 120 60 H 0 Q 0 60 0 60 V 0 Q 0 0 0 0 Z" fill="rgb(63.75 127.5 191.25)" fill-opacity="0.800000011920929" stroke="rgb(63.75 127.5 191.25)" stroke-opacity="0.800000011920929" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+</svg>

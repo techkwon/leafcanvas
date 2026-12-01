@@ -1,0 +1,31 @@
+[package]
+name = "lc-wasm"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[lints]
+workspace = true
+
+[dependencies]
+lc-container = { path = "../lc-container" }
+lc-model = { path = "../lc-model" }
+lc-render = { path = "../lc-render" }
+lc-edit = { path = "../lc-edit" }
+lc-legacy = { path = "../lc-legacy" }
+serde_json = "1.0"
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+lc-codecs = { path = "../lc-codecs" }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wasm-bindgen = "=0.2.105"
+js-sys = "=0.3.82"
+web-sys = { version = "=0.3.82", features = ["Blob", "File", "FileReaderSync"] }
+
+[dev-dependencies]
+lc-fixtures = { path = "../lc-fixtures" }

@@ -1,0 +1,377 @@
+# 자체 이름을 쓰는 글 읽기 필드. 근거와 제한은 E-0007 참조.
+
+[[message]]
+name = "text_shape"
+doc = "글 저장소와 최소 서식 읽기"
+[[message.field]]
+number = 2
+name = "storage"
+wire = "len"
+kind = "ref"
+repeated = false
+doc = "글 속성 또는 색인 표"
+evidence = ["E-0007", "E-0018"]
+[[message.field]]
+number = 4
+name = "deprecated_storage"
+wire = "len"
+kind = "ref"
+repeated = false
+doc = "글 속성 또는 색인 표"
+evidence = ["E-0007", "E-0018"]
+[[message.field]]
+number = 6
+name = "is_box"
+wire = "varint"
+kind = "bool"
+repeated = false
+doc = "글 속성 또는 색인 표"
+evidence = ["E-0007", "E-0018"]
+
+[[message]]
+name = "text_storage"
+doc = "글 저장소와 최소 서식 읽기"
+type_id = 2001
+[[message.field]]
+number = 1
+name = "flags"
+wire = "varint"
+kind = "u32"
+repeated = false
+doc = "원본에 보존하는 글 저장소 메타데이터"
+evidence = ["E-0007"]
+[[message.field]]
+number = 2
+name = "context"
+wire = "len"
+kind = "ref"
+repeated = false
+doc = "원본에 보존하는 글 저장소 메타데이터"
+evidence = ["E-0007"]
+[[message.field]]
+number = 4
+name = "has_text"
+wire = "varint"
+kind = "bool"
+repeated = false
+doc = "원본에 보존하는 글 저장소 메타데이터"
+evidence = ["E-0007"]
+[[message.field]]
+number = 10
+name = "preserved_flag"
+wire = "varint"
+kind = "u32"
+repeated = false
+doc = "원본에 보존하는 글 저장소 메타데이터"
+evidence = ["E-0007"]
+[[message.field]]
+number = 3
+name = "chunks"
+wire = "len"
+kind = "string"
+repeated = true
+doc = "글 속성 또는 색인 표"
+evidence = ["E-0007"]
+[[message.field]]
+number = 5
+name = "paragraphs"
+wire = "len"
+kind = "bytes"
+repeated = false
+doc = "글 속성 또는 색인 표"
+evidence = ["E-0007"]
+[[message.field]]
+number = 6
+name = "paragraph_numbers"
+wire = "len"
+kind = "bytes"
+repeated = false
+doc = "글 속성 또는 색인 표"
+evidence = ["E-0007"]
+[[message.field]]
+number = 7
+name = "lists"
+wire = "len"
+kind = "bytes"
+repeated = false
+doc = "글 속성 또는 색인 표"
+evidence = ["E-0007"]
+[[message.field]]
+number = 8
+name = "characters"
+wire = "len"
+kind = "bytes"
+repeated = false
+doc = "글 속성 또는 색인 표"
+evidence = ["E-0007"]
+[[message.field]]
+number = 9
+name = "attachments"
+wire = "len"
+kind = "bytes"
+repeated = false
+doc = "글 속성 또는 색인 표"
+evidence = ["E-0007"]
+[[message.field]]
+number = 11
+name = "fields"
+wire = "len"
+kind = "bytes"
+repeated = false
+doc = "글 속성 또는 색인 표"
+evidence = ["E-0007"]
+[[message.field]]
+number = 14
+name = "paragraph_flags"
+wire = "len"
+kind = "bytes"
+repeated = false
+doc = "글 속성 또는 색인 표"
+evidence = ["E-0007"]
+[[message.field]]
+number = 18
+name = "smart_fields"
+wire = "len"
+kind = "bytes"
+repeated = false
+doc = "글 속성 또는 색인 표"
+evidence = ["E-0007"]
+[[message.field]]
+number = 19
+name = "languages"
+wire = "len"
+kind = "bytes"
+repeated = false
+doc = "글 속성 또는 색인 표"
+evidence = ["E-0007"]
+[[message.field]]
+number = 24
+name = "bidi"
+wire = "len"
+kind = "bytes"
+repeated = false
+doc = "글 속성 또는 색인 표"
+evidence = ["E-0007"]
+
+[[message]]
+name = "text_table"
+doc = "글 저장소와 최소 서식 읽기"
+[[message.field]]
+number = 1
+name = "entries"
+wire = "len"
+kind = "bytes"
+repeated = true
+doc = "글 속성 또는 색인 표"
+evidence = ["E-0007"]
+
+[[message]]
+name = "text_entry"
+doc = "글 저장소와 최소 서식 읽기"
+[[message.field]]
+number = 1
+name = "index"
+wire = "varint"
+kind = "u32"
+repeated = false
+doc = "글 속성 또는 색인 표"
+evidence = ["E-0007"]
+[[message.field]]
+number = 2
+name = "reference"
+wire = "len"
+kind = "ref"
+repeated = false
+doc = "글 속성 또는 색인 표"
+evidence = ["E-0007"]
+
+[[message]]
+name = "text_string_entry"
+doc = "글 저장소와 최소 서식 읽기"
+[[message.field]]
+number = 1
+name = "index"
+wire = "varint"
+kind = "u32"
+repeated = false
+doc = "글 속성 또는 색인 표"
+evidence = ["E-0007"]
+[[message.field]]
+number = 2
+name = "value"
+wire = "len"
+kind = "string"
+repeated = false
+doc = "글 속성 또는 색인 표"
+evidence = ["E-0007"]
+
+[[message]]
+name = "text_character_style"
+doc = "글 저장소와 최소 서식 읽기"
+type_id = 2021
+[[message.field]]
+number = 1
+name = "base"
+wire = "len"
+kind = "bytes"
+repeated = false
+doc = "글 속성 또는 색인 표"
+evidence = ["E-0007"]
+[[message.field]]
+number = 11
+name = "properties"
+wire = "len"
+kind = "bytes"
+repeated = false
+doc = "글 속성 또는 색인 표"
+evidence = ["E-0007"]
+
+[[message]]
+name = "text_paragraph_style"
+doc = "글 저장소와 최소 서식 읽기"
+type_id = 2022
+[[message.field]]
+number = 1
+name = "base"
+wire = "len"
+kind = "bytes"
+repeated = false
+doc = "글 속성 또는 색인 표"
+evidence = ["E-0007"]
+[[message.field]]
+number = 11
+name = "characters"
+wire = "len"
+kind = "bytes"
+repeated = false
+doc = "글 속성 또는 색인 표"
+evidence = ["E-0007"]
+[[message.field]]
+number = 12
+name = "properties"
+wire = "len"
+kind = "bytes"
+repeated = false
+doc = "글 속성 또는 색인 표"
+evidence = ["E-0007"]
+
+[[message]]
+name = "text_style_base"
+doc = "글 저장소와 최소 서식 읽기"
+[[message.field]]
+number = 3
+name = "parent"
+wire = "len"
+kind = "ref"
+repeated = false
+doc = "글 속성 또는 색인 표"
+evidence = ["E-0007"]
+
+[[message]]
+name = "text_properties"
+doc = "글 저장소와 최소 서식 읽기"
+[[message.field]]
+number = 1
+name = "bold"
+wire = "varint"
+kind = "bool"
+repeated = false
+doc = "글 속성 또는 색인 표"
+evidence = ["E-0007"]
+[[message.field]]
+number = 2
+name = "italic"
+wire = "varint"
+kind = "bool"
+repeated = false
+doc = "글 속성 또는 색인 표"
+evidence = ["E-0007"]
+[[message.field]]
+number = 3
+name = "size"
+wire = "fixed32"
+kind = "f32"
+repeated = false
+doc = "글 속성 또는 색인 표"
+evidence = ["E-0007"]
+[[message.field]]
+number = 4
+name = "font_explicit"
+wire = "varint"
+kind = "bool"
+repeated = false
+doc = "글 속성 또는 색인 표"
+evidence = ["E-0007"]
+[[message.field]]
+number = 5
+name = "font"
+wire = "len"
+kind = "string"
+repeated = false
+doc = "글 속성 또는 색인 표"
+evidence = ["E-0007"]
+[[message.field]]
+number = 7
+name = "color"
+wire = "len"
+kind = "bytes"
+repeated = false
+doc = "글 속성 또는 색인 표"
+evidence = ["E-0007"]
+
+[[message]]
+name = "text_paragraph_properties"
+doc = "글 저장소와 최소 서식 읽기"
+[[message.field]]
+number = 1
+name = "alignment"
+wire = "varint"
+kind = "u32"
+repeated = false
+doc = "글 속성 또는 색인 표"
+evidence = ["E-0007"]
+
+[[message]]
+name = "text_hyperlink"
+type_id = 2032
+doc = "링크를 나타내는 필드 객체; 주소는 요청하지 않는다"
+[[message.field]]
+number = 2
+name = "target"
+wire = "len"
+kind = "string"
+repeated = false
+doc = "비활성 링크 대상"
+evidence = ["E-0007"]
+
+[[message]]
+name = "text_extra_attributes"
+doc = "추가 서식 표; 비어 있지 않은 참조는 편집을 제한한다"
+[[message.field]]
+number = 28
+name = "styles"
+wire = "len"
+kind = "bytes"
+repeated = false
+doc = "UTF-16 색인과 선택 서식 참조 표"
+evidence = ["E-0007"]
+
+[[message]]
+name = "text_numeric_entry"
+doc = "숫자 속성 표의 색인 외 열; 값은 렌더링에 적용하지 않는다"
+[[message.field]]
+number = 2
+name = "value"
+wire = "varint"
+kind = "u32"
+repeated = false
+doc = "원본에 보존하는 숫자 값"
+evidence = ["E-0007"]
+[[message.field]]
+number = 3
+name = "auxiliary"
+wire = "varint"
+kind = "u32"
+repeated = false
+doc = "원본에 보존하는 보조 숫자 값"
+evidence = ["E-0007"]

@@ -1,0 +1,36 @@
+# Phase 1 framing only; no object-kind mapping.
+[[field]]
+name = "ARCHIVE_IDENTIFIER"
+number = 1
+wire = "varint"
+evidence = ["E-0001"]
+
+[[field]]
+name = "ARCHIVE_MESSAGE"
+number = 2
+wire = "len"
+evidence = ["E-0001"]
+
+[[field]]
+name = "MESSAGE_KIND"
+number = 1
+wire = "varint"
+evidence = ["E-0001"]
+
+[[field]]
+name = "MESSAGE_LENGTH"
+number = 3
+wire = "varint"
+evidence = ["E-0001"]
+
+[[field]]
+name = "ARCHIVE_MERGE"
+number = 3
+wire = "varint"
+evidence = ["E-0002"]
+
+[[field]]
+name = "MESSAGE_BASE"
+number = 7
+wire = "varint"
+evidence = ["E-0002"]

@@ -1,0 +1,902 @@
+# 자체 이름의 표 읽기 필드. E-0008의 값 및 개수 대조 근거.
+
+[[message]]
+name = "table_outer"
+doc = "표 저장소 읽기"
+[[message.field]]
+number = 2
+name = "model"
+wire = "len"
+kind = "ref"
+repeated = false
+doc = "표 숫자 필드"
+evidence = ["E-0008"]
+
+[[message]]
+name = "table_model"
+doc = "표 저장소 읽기"
+type_id = 6001
+[[message.field]]
+number = 4
+name = "store"
+wire = "len"
+kind = "bytes"
+repeated = false
+doc = "표 숫자 필드"
+evidence = ["E-0008"]
+[[message.field]]
+number = 6
+name = "rows"
+wire = "varint"
+kind = "u32"
+repeated = false
+doc = "표 숫자 필드"
+evidence = ["E-0008"]
+[[message.field]]
+number = 7
+name = "columns"
+wire = "varint"
+kind = "u32"
+repeated = false
+doc = "표 숫자 필드"
+evidence = ["E-0008"]
+[[message.field]]
+number = 16
+name = "default_row_height"
+wire = "fixed64"
+kind = "f64"
+repeated = false
+doc = "표 숫자 필드"
+evidence = ["E-0008"]
+[[message.field]]
+number = 17
+name = "default_column_width"
+wire = "fixed64"
+kind = "f64"
+repeated = false
+doc = "표 숫자 필드"
+evidence = ["E-0008"]
+[[message.field]]
+number = 8
+name = "name"
+wire = "len"
+kind = "string"
+repeated = false
+doc = "표 이름 글"
+evidence = ["E-0019"]
+[[message.field]]
+number = 9
+name = "header_rows"
+wire = "varint"
+kind = "u32"
+repeated = false
+doc = "머리글 행 수"
+evidence = ["E-0019"]
+[[message.field]]
+number = 10
+name = "header_columns"
+wire = "varint"
+kind = "u32"
+repeated = false
+doc = "머리글 열 수"
+evidence = ["E-0019"]
+[[message.field]]
+number = 18
+name = "body_cell_style"
+wire = "len"
+kind = "ref"
+repeated = false
+doc = "본문 영역 셀 서식 참조"
+evidence = ["E-0019"]
+[[message.field]]
+number = 19
+name = "header_row_cell_style"
+wire = "len"
+kind = "ref"
+repeated = false
+doc = "머리글 행 영역 셀 서식 참조"
+evidence = ["E-0019"]
+[[message.field]]
+number = 20
+name = "header_column_cell_style"
+wire = "len"
+kind = "ref"
+repeated = false
+doc = "머리글 열 영역 셀 서식 참조"
+evidence = ["E-0019"]
+[[message.field]]
+number = 22
+name = "name_shown"
+wire = "varint"
+kind = "u32"
+repeated = false
+doc = "표 이름 표시 여부"
+evidence = ["E-0019"]
+[[message.field]]
+number = 24
+name = "body_text_style"
+wire = "len"
+kind = "ref"
+repeated = false
+doc = "본문 영역 글 서식 참조"
+evidence = ["E-0019"]
+[[message.field]]
+number = 25
+name = "header_row_text_style"
+wire = "len"
+kind = "ref"
+repeated = false
+doc = "머리글 행 영역 글 서식 참조"
+evidence = ["E-0019"]
+[[message.field]]
+number = 26
+name = "header_column_text_style"
+wire = "len"
+kind = "ref"
+repeated = false
+doc = "머리글 열 영역 글 서식 참조"
+evidence = ["E-0019"]
+
+[[message]]
+name = "table_store"
+doc = "표 저장소 읽기"
+[[message.field]]
+number = 1
+name = "row_headers"
+wire = "len"
+kind = "bytes"
+repeated = false
+doc = "표 숫자 필드"
+evidence = ["E-0008"]
+[[message.field]]
+number = 2
+name = "column_headers"
+wire = "len"
+kind = "ref"
+repeated = false
+doc = "표 숫자 필드"
+evidence = ["E-0008"]
+[[message.field]]
+number = 3
+name = "tiles"
+wire = "len"
+kind = "bytes"
+repeated = false
+doc = "표 숫자 필드"
+evidence = ["E-0008"]
+[[message.field]]
+number = 4
+name = "strings"
+wire = "len"
+kind = "ref"
+repeated = false
+doc = "표 숫자 필드"
+evidence = ["E-0008"]
+[[message.field]]
+number = 5
+name = "styles"
+wire = "len"
+kind = "ref"
+repeated = false
+doc = "셀·글 서식 목록 참조"
+evidence = ["E-0019"]
+[[message.field]]
+number = 6
+name = "formulas"
+wire = "len"
+kind = "ref"
+repeated = false
+doc = "표 숫자 필드"
+evidence = ["E-0008"]
+[[message.field]]
+number = 17
+name = "rich_strings"
+wire = "len"
+kind = "ref"
+repeated = false
+doc = "표 숫자 필드"
+evidence = ["E-0008"]
+[[message.field]]
+number = 21
+name = "controls"
+wire = "len"
+kind = "ref"
+repeated = false
+doc = "표 숫자 필드"
+evidence = ["E-0008"]
+
+[[message.field]]
+number = 13
+name = "merges"
+wire = "len"
+kind = "ref"
+repeated = false
+doc = "병합 범위 목록 참조"
+evidence = ["E-0008"]
+
+[[message]]
+name = "table_row_headers"
+doc = "표 저장소 읽기"
+[[message.field]]
+number = 2
+name = "reference"
+wire = "len"
+kind = "ref"
+repeated = false
+doc = "표 숫자 필드"
+evidence = ["E-0008"]
+
+[[message]]
+name = "table_tiles"
+doc = "표 저장소 읽기"
+[[message.field]]
+number = 1
+name = "entries"
+wire = "len"
+kind = "bytes"
+repeated = true
+doc = "표 숫자 필드"
+evidence = ["E-0008"]
+[[message.field]]
+number = 2
+name = "tile_size"
+wire = "varint"
+kind = "u32"
+repeated = false
+doc = "표 숫자 필드"
+evidence = ["E-0008"]
+
+[[message]]
+name = "table_tile_ref"
+doc = "표 저장소 읽기"
+[[message.field]]
+number = 1
+name = "index"
+wire = "varint"
+kind = "u32"
+repeated = false
+doc = "표 숫자 필드"
+evidence = ["E-0008"]
+[[message.field]]
+number = 2
+name = "reference"
+wire = "len"
+kind = "ref"
+repeated = false
+doc = "표 숫자 필드"
+evidence = ["E-0008"]
+
+[[message]]
+name = "table_tile"
+doc = "표 저장소 읽기"
+type_id = 6002
+[[message.field]]
+number = 5
+name = "rows"
+wire = "len"
+kind = "bytes"
+repeated = true
+doc = "표 숫자 필드"
+evidence = ["E-0008"]
+
+[[message]]
+name = "table_tile_row"
+doc = "표 저장소 읽기"
+[[message.field]]
+number = 1
+name = "index"
+wire = "varint"
+kind = "u32"
+repeated = false
+doc = "표 숫자 필드"
+evidence = ["E-0008"]
+[[message.field]]
+number = 2
+name = "count"
+wire = "varint"
+kind = "u32"
+repeated = false
+doc = "표 숫자 필드"
+evidence = ["E-0008"]
+[[message.field]]
+number = 3
+name = "legacy_data"
+wire = "len"
+kind = "bytes"
+repeated = false
+doc = "표 숫자 필드"
+evidence = ["E-0008"]
+[[message.field]]
+number = 4
+name = "legacy_offsets"
+wire = "len"
+kind = "bytes"
+repeated = false
+doc = "표 숫자 필드"
+evidence = ["E-0008"]
+[[message.field]]
+number = 5
+name = "version"
+wire = "varint"
+kind = "u32"
+repeated = false
+doc = "표 숫자 필드"
+evidence = ["E-0008"]
+[[message.field]]
+number = 6
+name = "data"
+wire = "len"
+kind = "bytes"
+repeated = false
+doc = "표 숫자 필드"
+evidence = ["E-0008"]
+[[message.field]]
+number = 7
+name = "offsets"
+wire = "len"
+kind = "bytes"
+repeated = false
+doc = "표 숫자 필드"
+evidence = ["E-0008"]
+[[message.field]]
+number = 8
+name = "wide_offsets"
+wire = "varint"
+kind = "bool"
+repeated = false
+doc = "표 숫자 필드"
+evidence = ["E-0008"]
+
+[[message]]
+name = "table_list"
+doc = "표 저장소 읽기"
+type_id = 6005
+[[message.field]]
+number = 1
+name = "kind"
+wire = "varint"
+kind = "u32"
+repeated = false
+doc = "표 숫자 필드"
+evidence = ["E-0008"]
+[[message.field]]
+number = 3
+name = "entries"
+wire = "len"
+kind = "bytes"
+repeated = true
+doc = "표 숫자 필드"
+evidence = ["E-0008"]
+
+[[message]]
+name = "table_list_entry"
+doc = "표 저장소 읽기"
+[[message.field]]
+number = 1
+name = "key"
+wire = "varint"
+kind = "u32"
+repeated = false
+doc = "표 숫자 필드"
+evidence = ["E-0008"]
+[[message.field]]
+number = 2
+name = "references"
+wire = "varint"
+kind = "u32"
+repeated = false
+doc = "표 숫자 필드"
+evidence = ["E-0008", "E-0010"]
+[[message.field]]
+number = 3
+name = "text"
+wire = "len"
+kind = "string"
+repeated = false
+doc = "표 숫자 필드"
+evidence = ["E-0008"]
+[[message.field]]
+number = 9
+name = "rich"
+wire = "len"
+kind = "ref"
+repeated = false
+doc = "표 숫자 필드"
+evidence = ["E-0008"]
+[[message.field]]
+number = 12
+name = "control"
+wire = "len"
+kind = "bytes"
+repeated = false
+doc = "표 숫자 필드"
+evidence = ["E-0008"]
+[[message.field]]
+number = 4
+name = "style"
+wire = "len"
+kind = "ref"
+repeated = false
+doc = "서식 객체 참조"
+evidence = ["E-0019"]
+
+[[message]]
+name = "table_control"
+doc = "표 저장소 읽기"
+[[message.field]]
+number = 1
+name = "kind"
+wire = "varint"
+kind = "u32"
+repeated = false
+doc = "표 숫자 필드"
+evidence = ["E-0008"]
+[[message.field]]
+number = 6
+name = "popup"
+wire = "len"
+kind = "ref"
+repeated = false
+doc = "표 숫자 필드"
+evidence = ["E-0008"]
+[[message.field]]
+number = 3
+name = "minimum"
+wire = "fixed64"
+kind = "f64"
+repeated = false
+doc = "표 숫자 필드"
+evidence = ["E-0008"]
+[[message.field]]
+number = 4
+name = "maximum"
+wire = "fixed64"
+kind = "f64"
+repeated = false
+doc = "표 숫자 필드"
+evidence = ["E-0008"]
+[[message.field]]
+number = 5
+name = "step"
+wire = "fixed64"
+kind = "f64"
+repeated = false
+doc = "표 숫자 필드"
+evidence = ["E-0008"]
+
+[[message]]
+name = "table_headers"
+doc = "표 저장소 읽기"
+type_id = 6006
+[[message.field]]
+number = 2
+name = "entries"
+wire = "len"
+kind = "bytes"
+repeated = true
+doc = "표 숫자 필드"
+evidence = ["E-0008"]
+
+[[message]]
+name = "table_header"
+doc = "표 저장소 읽기"
+[[message.field]]
+number = 1
+name = "index"
+wire = "varint"
+kind = "u32"
+repeated = false
+doc = "표 숫자 필드"
+evidence = ["E-0008"]
+[[message.field]]
+number = 2
+name = "size"
+wire = "fixed32"
+kind = "f32"
+repeated = false
+doc = "표 숫자 필드"
+evidence = ["E-0008"]
+
+[[message]]
+name = "table_rich"
+doc = "표 저장소 읽기"
+type_id = 6218
+[[message.field]]
+number = 1
+name = "storage"
+wire = "len"
+kind = "ref"
+repeated = false
+doc = "표 숫자 필드"
+evidence = ["E-0008"]
+
+[[message]]
+name = "table_merges"
+doc = "표 저장소 읽기"
+type_id = 6144
+[[message.field]]
+number = 1
+name = "ranges"
+wire = "len"
+kind = "bytes"
+repeated = true
+doc = "표 숫자 필드"
+evidence = ["E-0008"]
+
+[[message]]
+name = "table_merge"
+doc = "표 저장소 읽기"
+[[message.field]]
+number = 1
+name = "origin"
+wire = "len"
+kind = "bytes"
+repeated = false
+doc = "표 숫자 필드"
+evidence = ["E-0008"]
+[[message.field]]
+number = 2
+name = "size"
+wire = "len"
+kind = "bytes"
+repeated = false
+doc = "표 숫자 필드"
+evidence = ["E-0008"]
+
+[[message]]
+name = "table_popup"
+doc = "표 셀 값 및 범위"
+type_id = 6206
+[[message.field]]
+number = 2
+name = "items"
+wire = "len"
+kind = "bytes"
+repeated = true
+doc = "표 셀 값 및 범위"
+evidence = ["E-0008"]
+
+[[message]]
+name = "table_popup_item"
+doc = "표 셀 값 및 범위"
+[[message.field]]
+number = 1
+name = "kind"
+wire = "varint"
+kind = "u32"
+repeated = false
+doc = "선택지 값 종류:1 빈 값,5 글"
+evidence = ["E-0008"]
+[[message.field]]
+number = 5
+name = "value"
+wire = "len"
+kind = "bytes"
+repeated = false
+doc = "표 셀 값 및 범위"
+evidence = ["E-0008"]
+
+[[message]]
+name = "table_range_pair"
+doc = "낮은16비트 행, 높은16비트 열"
+[[message.field]]
+number = 1
+name = "packed"
+wire = "fixed32"
+kind = "bits32"
+repeated = false
+doc = "좌표 또는 크기 두 정수"
+evidence = ["E-0008"]
+
+[[message]]
+name = "table_popup_text"
+doc = "팝업 글 선택지"
+[[message.field]]
+number = 1
+name = "text"
+wire = "len"
+kind = "string"
+repeated = false
+doc = "팝업 선택지 UTF8"
+evidence = ["E-0008"]
+
+[[message]]
+name = "table_cell_style"
+doc = "셀 서식 읽기"
+type_id = 6004
+[[message.field]]
+number = 11
+name = "properties"
+wire = "len"
+kind = "bytes"
+repeated = false
+doc = "셀 서식 속성"
+evidence = ["E-0019"]
+
+[[message]]
+name = "table_cell_properties"
+doc = "셀 서식 읽기"
+[[message.field]]
+number = 1
+name = "fill"
+wire = "len"
+kind = "bytes"
+repeated = false
+doc = "셀 채움"
+evidence = ["E-0019"]
+
+[[message]]
+name = "table_cell_fill"
+doc = "셀 서식 읽기"
+[[message.field]]
+number = 1
+name = "color"
+wire = "len"
+kind = "bytes"
+repeated = false
+doc = "셀 채움 단색"
+evidence = ["E-0019"]
+
+[[constant]]
+name = "cell_version"
+value = 5
+doc = "E-0008의 숫자 셀 저장 상수"
+evidence = ["E-0008"]
+
+[[constant]]
+name = "header_size"
+value = 12
+doc = "E-0008의 숫자 셀 저장 상수"
+evidence = ["E-0008"]
+
+[[constant]]
+name = "flags_offset"
+value = 8
+doc = "E-0008의 숫자 셀 저장 상수"
+evidence = ["E-0008"]
+
+[[constant]]
+name = "type_offset"
+value = 1
+doc = "E-0008의 숫자 셀 저장 상수"
+evidence = ["E-0008"]
+
+[[constant]]
+name = "decimal_bit"
+value = 0
+doc = "E-0008의 숫자 셀 저장 상수"
+evidence = ["E-0008"]
+
+[[constant]]
+name = "float_bit"
+value = 1
+doc = "E-0008의 숫자 셀 저장 상수"
+evidence = ["E-0008"]
+
+[[constant]]
+name = "date_bit"
+value = 2
+doc = "E-0008의 숫자 셀 저장 상수"
+evidence = ["E-0008"]
+
+[[constant]]
+name = "string_bit"
+value = 3
+doc = "E-0008의 숫자 셀 저장 상수"
+evidence = ["E-0008"]
+
+[[constant]]
+name = "rich_bit"
+value = 4
+doc = "E-0008의 숫자 셀 저장 상수"
+evidence = ["E-0008"]
+
+[[constant]]
+name = "cell_style_bit"
+value = 5
+doc = "셀 서식 목록 열쇠가 있는 셀 플래그 비트"
+evidence = ["E-0019"]
+
+[[constant]]
+name = "text_style_bit"
+value = 6
+doc = "글 서식 목록 열쇠가 있는 셀 플래그 비트"
+evidence = ["E-0019"]
+
+[[constant]]
+name = "formula_bit"
+value = 9
+doc = "E-0008의 숫자 셀 저장 상수"
+evidence = ["E-0008"]
+
+[[constant]]
+name = "control_bit"
+value = 10
+doc = "E-0008의 숫자 셀 저장 상수"
+evidence = ["E-0008"]
+
+[[constant]]
+name = "empty_kind"
+value = 0
+doc = "E-0008의 숫자 셀 저장 상수"
+evidence = ["E-0008"]
+
+[[constant]]
+name = "number_kind"
+value = 2
+doc = "E-0008의 숫자 셀 저장 상수"
+evidence = ["E-0008"]
+
+[[constant]]
+name = "text_kind"
+value = 3
+doc = "E-0008의 숫자 셀 저장 상수"
+evidence = ["E-0008"]
+
+[[constant]]
+name = "bool_kind"
+value = 6
+doc = "E-0008의 숫자 셀 저장 상수"
+evidence = ["E-0008"]
+
+[[constant]]
+name = "rich_kind"
+value = 9
+doc = "E-0008의 숫자 셀 저장 상수"
+evidence = ["E-0008"]
+
+[[constant]]
+name = "checkbox_kind"
+value = 8
+doc = "E-0008의 숫자 셀 저장 상수"
+evidence = ["E-0008"]
+
+[[constant]]
+name = "rating_kind"
+value = 6
+doc = "E-0008의 숫자 셀 저장 상수"
+evidence = ["E-0008"]
+
+[[constant]]
+name = "popup_kind"
+value = 7
+doc = "E-0008의 숫자 셀 저장 상수"
+evidence = ["E-0008"]
+
+[[constant]]
+name = "strings_kind"
+value = 1
+doc = "E-0008의 숫자 셀 저장 상수"
+evidence = ["E-0008"]
+
+[[constant]]
+name = "rich_strings_kind"
+value = 8
+doc = "E-0008의 숫자 셀 저장 상수"
+evidence = ["E-0008"]
+
+[[constant]]
+name = "controls_kind"
+value = 12
+doc = "E-0008의 숫자 셀 저장 상수"
+evidence = ["E-0008"]
+
+[[constant]]
+name = "offset_bytes"
+value = 2
+doc = "E-0008의 숫자 셀 저장 상수"
+evidence = ["E-0008"]
+
+[[constant]]
+name = "missing_offset"
+value = 65535
+doc = "E-0008의 숫자 셀 저장 상수"
+evidence = ["E-0008"]
+
+[[constant]]
+name = "wide_offset_scale"
+value = 4
+doc = "E-0008의 숫자 셀 저장 상수"
+evidence = ["E-0008"]
+
+[[constant]]
+name = "decimal_bias"
+value = 6176
+doc = "E-0008의 숫자 셀 저장 상수"
+evidence = ["E-0008"]
+
+[[constant]]
+name = "decimal_exponent_shift"
+value = 49
+doc = "E-0008의 숫자 셀 저장 상수"
+evidence = ["E-0008"]
+
+[[constant]]
+name = "decimal_exponent_mask"
+value = 16383
+doc = "E-0008의 숫자 셀 저장 상수"
+evidence = ["E-0008"]
+
+[[constant]]
+name = "decimal_coefficient_mask"
+value = 562949953421311
+doc = "E-0008의 숫자 셀 저장 상수"
+evidence = ["E-0008"]
+
+[[constant]]
+name = "decimal_sign_shift"
+value = 63
+doc = "E-0008의 숫자 셀 저장 상수"
+evidence = ["E-0008"]
+
+[[constant]]
+name = "range_shift"
+value = 16
+doc = "E-0008의 숫자 셀 저장 상수"
+evidence = ["E-0008"]
+
+[[constant]]
+name = "range_mask"
+value = 65535
+doc = "E-0008의 숫자 셀 저장 상수"
+evidence = ["E-0008"]
+
+[[constant]]
+name = "decimal_combination_mask"
+value = 6917529027641081856
+doc = "근거 없는 decimal128 특수 조합 거부"
+evidence = ["E-0008"]
+
+[[constant]]
+name = "zero_size_is_default"
+value = 1
+doc = "저장 후 다시 연 공개 API에서 0 크기는 기본값 상속"
+evidence = ["E-0008"]
+
+[[constant]]
+name = "default_row_height"
+value = 20
+doc = "공개 API 저장/재열기 기본 크기"
+evidence = ["E-0008"]
+
+[[constant]]
+name = "default_column_width"
+value = 98
+doc = "공개 API 저장/재열기 기본 크기"
+evidence = ["E-0008"]
+
+[[constant]]
+name = "known_flags_mask"
+value = 1048575
+doc = "근거 있는 v5 비트0..19 범위만 해석"
+evidence = ["E-0008"]
+
+[[constant]]
+name = "indexed_slot_bytes"
+value = 4
+doc = "비트3..19의4바이트 색인 슬롯"
+evidence = ["E-0008"]
+
+[[constant]]
+name = "indexed_slot_first_bit"
+value = 3
+doc = "UTF8 문자열 키부터4바이트 색인"
+evidence = ["E-0008"]
+
+[[constant]]
+name = "indexed_slot_last_bit"
+value = 19
+doc = "글 및 서식 메타데이터 키의 마지막 근거 비트"
+evidence = ["E-0008"]
+
+[[constant]]
+name = "popup_blank_kind"
+value = 1
+doc = "가림 선택지 종류 대조"
+evidence = ["E-0008"]
+
+[[constant]]
+name = "popup_text_kind"
+value = 5
+doc = "가림 선택지 종류 대조"
+evidence = ["E-0008"]

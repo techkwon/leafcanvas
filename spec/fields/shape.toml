@@ -1,0 +1,615 @@
+[[message]]
+name = "position_pair"
+doc = "숫자 기하의 자체 필드 표"
+[[message.field]]
+number = 1
+wire = "fixed32"
+kind = "f32"
+repeated = false
+name = "x"
+doc = "관찰된 좌표·크기·각도·잠금 값"
+evidence = ["E-0004"]
+[[message.field]]
+number = 2
+wire = "fixed32"
+kind = "f32"
+repeated = false
+name = "y"
+doc = "관찰된 좌표·크기·각도·잠금 값"
+evidence = ["E-0004"]
+[[message]]
+name = "extent_pair"
+doc = "숫자 기하의 자체 필드 표"
+[[message.field]]
+number = 1
+wire = "fixed32"
+kind = "f32"
+repeated = false
+name = "width"
+doc = "관찰된 좌표·크기·각도·잠금 값"
+evidence = ["E-0004"]
+[[message.field]]
+number = 2
+wire = "fixed32"
+kind = "f32"
+repeated = false
+name = "height"
+doc = "관찰된 좌표·크기·각도·잠금 값"
+evidence = ["E-0004"]
+[[message]]
+name = "item_placement"
+doc = "숫자 기하의 자체 필드 표"
+[[message.field]]
+number = 1
+wire = "len"
+kind = "message:position_pair"
+repeated = false
+name = "position"
+doc = "관찰된 좌표·크기·각도·잠금 값"
+evidence = ["E-0004"]
+[[message.field]]
+number = 2
+wire = "len"
+kind = "message:extent_pair"
+repeated = false
+name = "size"
+doc = "관찰된 좌표·크기·각도·잠금 값"
+evidence = ["E-0004"]
+[[message.field]]
+number = 4
+wire = "fixed32"
+kind = "f32"
+repeated = false
+name = "rotation"
+doc = "관찰된 좌표·크기·각도·잠금 값"
+evidence = ["E-0004"]
+[[message]]
+name = "drawing_base"
+doc = "숫자 기하의 자체 필드 표"
+[[message.field]]
+number = 1
+wire = "len"
+kind = "message:item_placement"
+repeated = false
+name = "geometry"
+doc = "관찰된 좌표·크기·각도·잠금 값"
+evidence = ["E-0004"]
+[[message.field]]
+number = 5
+wire = "varint"
+kind = "bool"
+repeated = false
+name = "locked"
+doc = "관찰된 좌표·크기·각도·잠금 값"
+evidence = ["E-0004"]
+[[message]]
+name = "styled_shape"
+doc = "숫자 기하의 자체 필드 표"
+[[message.field]]
+number = 1
+wire = "len"
+kind = "message:drawing_base"
+repeated = false
+name = "base"
+doc = "관찰된 좌표·크기·각도·잠금 값"
+evidence = ["E-0004"]
+[[message]]
+name = "shape_outer"
+doc = "숫자 기하의 자체 필드 표"
+[[message.field]]
+number = 1
+wire = "len"
+kind = "message:styled_shape"
+repeated = false
+name = "styled"
+doc = "관찰된 좌표·크기·각도·잠금 값"
+evidence = ["E-0004"]
+[[message]]
+name = "other_outer"
+doc = "숫자 기하의 자체 필드 표"
+[[message.field]]
+number = 1
+wire = "len"
+kind = "message:drawing_base"
+repeated = false
+name = "base"
+doc = "관찰된 좌표·크기·각도·잠금 값"
+evidence = ["E-0004"]
+
+[[message]]
+name = "drawing_ownership"
+doc = "공통 그림 봉투의 부모 참조"
+[[message.field]]
+number = 2
+wire = "len"
+kind = "ref"
+repeated = false
+name = "parent"
+doc = "시트 또는 그룹 부모 ID 봉투; 자식 목록과 별개로 보존"
+evidence = ["E-0004", "E-0018"]
+
+[[message]]
+name = "path_source"
+doc = "경로와 단색 표현의 관찰 필드"
+[[message.field]]
+number = 1
+wire = "varint"
+kind = "bool"
+repeated = false
+name = "flip_x"
+doc = "가림 숫자 관찰과 로컬 값 일치로 확인한 경로·표현"
+evidence = ["E-0005"]
+[[message.field]]
+number = 2
+wire = "varint"
+kind = "bool"
+repeated = false
+name = "flip_y"
+doc = "가림 숫자 관찰과 로컬 값 일치로 확인한 경로·표현"
+evidence = ["E-0005"]
+[[message.field]]
+number = 3
+wire = "len"
+kind = "bytes"
+repeated = false
+name = "arrow"
+doc = "가림 숫자 관찰과 로컬 값 일치로 확인한 경로·표현"
+evidence = ["E-0005"]
+[[message.field]]
+number = 4
+wire = "len"
+kind = "bytes"
+repeated = false
+name = "rounded"
+doc = "가림 숫자 관찰과 로컬 값 일치로 확인한 경로·표현"
+evidence = ["E-0005"]
+[[message.field]]
+number = 5
+wire = "len"
+kind = "bytes"
+repeated = false
+name = "bezier"
+doc = "가림 숫자 관찰과 로컬 값 일치로 확인한 경로·표현"
+evidence = ["E-0005"]
+[[message.field]]
+number = 6
+wire = "len"
+kind = "bytes"
+repeated = false
+name = "callout"
+doc = "가림 숫자 관찰과 로컬 값 일치로 확인한 경로·표현"
+evidence = ["E-0005"]
+
+[[message]]
+name = "shape_detail"
+doc = "경로와 단색 표현의 관찰 필드"
+[[message.field]]
+number = 2
+wire = "len"
+kind = "ref"
+repeated = false
+name = "style"
+doc = "가림 숫자 관찰과 로컬 값 일치로 확인한 경로·표현"
+evidence = ["E-0005"]
+[[message.field]]
+number = 3
+wire = "len"
+kind = "message:path_source"
+repeated = false
+name = "path"
+doc = "가림 숫자 관찰과 로컬 값 일치로 확인한 경로·표현"
+evidence = ["E-0005"]
+
+[[message]]
+name = "rounded_source"
+doc = "경로와 단색 표현의 관찰 필드"
+[[message.field]]
+number = 1
+wire = "varint"
+kind = "u32"
+repeated = false
+name = "kind"
+doc = "가림 숫자 관찰과 로컬 값 일치로 확인한 경로·표현"
+evidence = ["E-0005"]
+[[message.field]]
+number = 2
+wire = "fixed32"
+kind = "f32"
+repeated = false
+name = "radius"
+doc = "가림 숫자 관찰과 로컬 값 일치로 확인한 경로·표현"
+evidence = ["E-0005"]
+[[message.field]]
+number = 3
+wire = "len"
+kind = "message:extent_pair"
+repeated = false
+name = "natural_size"
+doc = "가림 숫자 관찰과 로컬 값 일치로 확인한 경로·표현"
+evidence = ["E-0005"]
+
+[[message]]
+name = "arrow_source"
+doc = "경로와 단색 표현의 관찰 필드"
+[[message.field]]
+number = 1
+wire = "varint"
+kind = "u32"
+repeated = false
+name = "kind"
+doc = "가림 숫자 관찰과 로컬 값 일치로 확인한 경로·표현"
+evidence = ["E-0005"]
+[[message.field]]
+number = 2
+wire = "len"
+kind = "message:position_pair"
+repeated = false
+name = "point"
+doc = "가림 숫자 관찰과 로컬 값 일치로 확인한 경로·표현"
+evidence = ["E-0005"]
+[[message.field]]
+number = 3
+wire = "len"
+kind = "message:extent_pair"
+repeated = false
+name = "natural_size"
+doc = "가림 숫자 관찰과 로컬 값 일치로 확인한 경로·표현"
+evidence = ["E-0005"]
+
+[[message]]
+name = "bezier_source"
+doc = "경로와 단색 표현의 관찰 필드"
+[[message.field]]
+number = 2
+wire = "len"
+kind = "message:extent_pair"
+repeated = false
+name = "natural_size"
+doc = "가림 숫자 관찰과 로컬 값 일치로 확인한 경로·표현"
+evidence = ["E-0005"]
+[[message.field]]
+number = 3
+wire = "len"
+kind = "message:curve_path"
+repeated = false
+name = "path"
+doc = "가림 숫자 관찰과 로컬 값 일치로 확인한 경로·표현"
+evidence = ["E-0005"]
+
+[[message]]
+name = "curve_path"
+doc = "경로와 단색 표현의 관찰 필드"
+[[message.field]]
+number = 1
+wire = "len"
+kind = "message:curve_element"
+repeated = true
+name = "elements"
+doc = "가림 숫자 관찰과 로컬 값 일치로 확인한 경로·표현"
+evidence = ["E-0005"]
+
+[[message]]
+name = "curve_element"
+doc = "경로와 단색 표현의 관찰 필드"
+[[message.field]]
+number = 1
+wire = "varint"
+kind = "u32"
+repeated = false
+name = "kind"
+doc = "가림 숫자 관찰과 로컬 값 일치로 확인한 경로·표현"
+evidence = ["E-0005"]
+[[message.field]]
+number = 2
+wire = "len"
+kind = "message:position_pair"
+repeated = true
+name = "points"
+doc = "가림 숫자 관찰과 로컬 값 일치로 확인한 경로·표현"
+evidence = ["E-0005"]
+
+[[message]]
+name = "callout_source"
+doc = "경로와 단색 표현의 관찰 필드"
+[[message.field]]
+number = 1
+wire = "len"
+kind = "message:extent_pair"
+repeated = false
+name = "natural_size"
+doc = "가림 숫자 관찰과 로컬 값 일치로 확인한 경로·표현"
+evidence = ["E-0005"]
+[[message.field]]
+number = 2
+wire = "len"
+kind = "message:position_pair"
+repeated = false
+name = "tail_position"
+doc = "가림 숫자 관찰과 로컬 값 일치로 확인한 경로·표현"
+evidence = ["E-0005"]
+[[message.field]]
+number = 3
+wire = "fixed32"
+kind = "f32"
+repeated = false
+name = "tail_size"
+doc = "가림 숫자 관찰과 로컬 값 일치로 확인한 경로·표현"
+evidence = ["E-0005"]
+[[message.field]]
+number = 4
+wire = "fixed32"
+kind = "f32"
+repeated = false
+name = "corner_radius"
+doc = "가림 숫자 관찰과 로컬 값 일치로 확인한 경로·표현"
+evidence = ["E-0005"]
+[[message.field]]
+number = 5
+wire = "varint"
+kind = "bool"
+repeated = false
+name = "center_tail"
+doc = "가림 숫자 관찰과 로컬 값 일치로 확인한 경로·표현"
+evidence = ["E-0005"]
+
+[[message]]
+name = "shape_style_outer"
+doc = "경로와 단색 표현의 관찰 필드"
+[[message.field]]
+number = 1
+wire = "len"
+kind = "bytes"
+repeated = false
+name = "body"
+doc = "가림 숫자 관찰과 로컬 값 일치로 확인한 경로·표현"
+evidence = ["E-0005"]
+[[message.field]]
+number = 11
+wire = "len"
+kind = "bytes"
+repeated = false
+name = "layout"
+doc = "도형 안 글의 배치 속성"
+evidence = ["E-0005"]
+
+[[message]]
+name = "shape_text_layout"
+doc = "도형 안 글의 배치"
+[[message.field]]
+number = 2
+wire = "varint"
+kind = "u32"
+repeated = false
+name = "vertical"
+doc = "세로 정렬: 0 위, 1 가운데, 2 아래"
+evidence = ["E-0005"]
+
+[[message]]
+name = "shape_style_body"
+doc = "경로와 단색 표현의 관찰 필드"
+[[message.field]]
+number = 11
+wire = "len"
+kind = "message:shape_paint"
+repeated = false
+name = "properties"
+doc = "가림 숫자 관찰과 로컬 값 일치로 확인한 경로·표현"
+evidence = ["E-0005"]
+
+[[message]]
+name = "shape_paint"
+doc = "경로와 단색 표현의 관찰 필드"
+[[message.field]]
+number = 1
+wire = "len"
+kind = "bytes"
+repeated = false
+name = "fill"
+doc = "가림 숫자 관찰과 로컬 값 일치로 확인한 경로·표현"
+evidence = ["E-0005"]
+[[message.field]]
+number = 2
+wire = "len"
+kind = "bytes"
+repeated = false
+name = "stroke"
+doc = "가림 숫자 관찰과 로컬 값 일치로 확인한 경로·표현"
+evidence = ["E-0005"]
+
+[[message]]
+name = "solid_fill"
+doc = "경로와 단색 표현의 관찰 필드"
+[[message.field]]
+number = 1
+wire = "len"
+kind = "bytes"
+repeated = false
+name = "color"
+doc = "가림 숫자 관찰과 로컬 값 일치로 확인한 경로·표현"
+evidence = ["E-0005"]
+
+[[message]]
+name = "solid_stroke"
+doc = "경로와 단색 표현의 관찰 필드"
+[[message.field]]
+number = 1
+wire = "len"
+kind = "bytes"
+repeated = false
+name = "color"
+doc = "가림 숫자 관찰과 로컬 값 일치로 확인한 경로·표현"
+evidence = ["E-0005"]
+[[message.field]]
+number = 2
+wire = "fixed32"
+kind = "f32"
+repeated = false
+name = "width"
+doc = "가림 숫자 관찰과 로컬 값 일치로 확인한 경로·표현"
+evidence = ["E-0005"]
+[[message.field]]
+number = 6
+wire = "len"
+kind = "bytes"
+repeated = false
+name = "pattern"
+doc = "선 무늬"
+evidence = ["E-0005"]
+
+[[message]]
+name = "stroke_pattern"
+doc = "선 무늬의 종류"
+[[message.field]]
+number = 1
+wire = "varint"
+kind = "u32"
+repeated = false
+name = "kind"
+doc = "1은 실선, 2는 선 없음"
+evidence = ["E-0005"]
+
+[[message]]
+name = "paint_color"
+doc = "관찰된 RGB 단색"
+[[message.field]]
+number = 1
+wire = "varint"
+kind = "u32"
+repeated = false
+name = "model"
+doc = "RGB 모델과 색 성분"
+evidence = ["E-0005"]
+[[message.field]]
+number = 3
+wire = "fixed32"
+kind = "f32"
+repeated = false
+name = "red"
+doc = "RGB 모델과 색 성분"
+evidence = ["E-0005"]
+[[message.field]]
+number = 4
+wire = "fixed32"
+kind = "f32"
+repeated = false
+name = "green"
+doc = "RGB 모델과 색 성분"
+evidence = ["E-0005"]
+[[message.field]]
+number = 5
+wire = "fixed32"
+kind = "f32"
+repeated = false
+name = "blue"
+doc = "RGB 모델과 색 성분"
+evidence = ["E-0005"]
+[[message.field]]
+number = 6
+wire = "fixed32"
+kind = "f32"
+repeated = false
+name = "alpha"
+doc = "RGB 모델과 색 성분"
+evidence = ["E-0005"]
+
+[[message]]
+name = "sheet_look"
+doc = "시트가 가리키는 서식 참조"
+[[message.field]]
+number = 22
+wire = "len"
+kind = "bytes"
+repeated = false
+name = "style"
+doc = "시트 서식 객체 참조"
+evidence = ["E-0019"]
+
+[[message]]
+name = "sheet_style"
+doc = "시트 서식 객체"
+type_id = 12050
+[[message.field]]
+number = 3
+wire = "len"
+kind = "bytes"
+repeated = false
+name = "properties"
+doc = "시트 서식 속성"
+evidence = ["E-0019"]
+
+[[message]]
+name = "sheet_style_properties"
+doc = "시트 서식 속성"
+[[message.field]]
+number = 1
+wire = "len"
+kind = "bytes"
+repeated = false
+name = "fill"
+doc = "시트 배경 채움"
+evidence = ["E-0019"]
+
+[[message]]
+name = "attached_text"
+doc = "다른 그리기 객체에 붙은 제목 글"
+type_id = 633
+[[message.field]]
+number = 1
+wire = "len"
+kind = "bytes"
+repeated = false
+name = "body"
+doc = "글 도형과 같은 짜임의 본문"
+evidence = ["E-0019"]
+[[message.field]]
+number = 3
+wire = "varint"
+kind = "u32"
+repeated = false
+name = "placement"
+doc = "주인 객체에 대한 놓임 종류"
+evidence = ["E-0019"]
+
+[[message]]
+name = "attached_body"
+doc = "붙은 글의 본문"
+[[message.field]]
+number = 1
+wire = "len"
+kind = "bytes"
+repeated = false
+name = "shape"
+doc = "도형 부분"
+evidence = ["E-0019"]
+[[message.field]]
+number = 2
+wire = "len"
+kind = "bytes"
+repeated = false
+name = "storage"
+doc = "글 저장소 참조"
+evidence = ["E-0019"]
+
+[[message]]
+name = "attached_shape"
+doc = "붙은 글의 도형 부분"
+[[message.field]]
+number = 1
+wire = "len"
+kind = "bytes"
+repeated = false
+name = "base"
+doc = "그리기 객체 공통 부분"
+evidence = ["E-0019"]
+
+[[message]]
+name = "attached_base"
+doc = "붙은 글의 공통 부분"
+[[message.field]]
+number = 2
+wire = "len"
+kind = "bytes"
+repeated = false
+name = "owner"
+doc = "주인 객체 참조"
+evidence = ["E-0019"]

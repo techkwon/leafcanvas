@@ -1,0 +1,601 @@
+# 가림 구조 관측과 독자 작성 값의 근거 표. 쓰기 범위는 E-0016을 따른다.
+[[tag]]
+name = "spreadsheet_root"
+xml = "ls:document"
+evidence = ["E-0013"]
+
+[[tag]]
+name = "workspace"
+xml = "ls:workspace"
+evidence = ["E-0013"]
+
+[[tag]]
+name = "shape"
+xml = "sf:shape"
+evidence = ["E-0013"]
+
+[[tag]]
+name = "bezier"
+xml = "sf:bezier-path"
+evidence = ["E-0013"]
+
+[[tag]]
+name = "storage"
+xml = "sf:text-storage"
+evidence = ["E-0013"]
+
+[[tag]]
+name = "table"
+xml = "sf:tabular-info"
+evidence = ["E-0013"]
+
+[[tag]]
+name = "group"
+xml = "sf:group"
+evidence = ["E-0013"]
+
+[[tag]]
+name = "image"
+xml = "sf:image-media"
+evidence = ["E-0013"]
+
+[[tag]]
+name = "sticky"
+xml = "sf:sticky-note"
+evidence = ["E-0013"]
+
+
+[[tag]]
+name = "geometry"
+xml = "sf:geometry"
+evidence = ["E-0015"]
+
+[[tag]]
+name = "natural_size"
+xml = "sf:naturalSize"
+evidence = ["E-0015"]
+
+[[tag]]
+name = "size"
+xml = "sf:size"
+evidence = ["E-0015"]
+
+[[tag]]
+name = "position"
+xml = "sf:position"
+evidence = ["E-0015"]
+
+[[tag]]
+name = "path"
+xml = "sf:path"
+evidence = ["E-0015"]
+
+[[tag]]
+name = "curve"
+xml = "sf:bezier"
+evidence = ["E-0015"]
+
+[[tag]]
+name = "scalar_path"
+xml = "sf:scalar-path"
+evidence = ["E-0015"]
+
+[[tag]]
+name = "media"
+xml = "sf:media"
+evidence = ["E-0015"]
+
+[[tag]]
+name = "content"
+xml = "sf:content"
+evidence = ["E-0015"]
+
+[[tag]]
+name = "filtered_image"
+xml = "sf:filtered-image"
+evidence = ["E-0015"]
+
+[[tag]]
+name = "unfiltered"
+xml = "sf:unfiltered"
+evidence = ["E-0015"]
+
+[[tag]]
+name = "data"
+xml = "sf:data"
+evidence = ["E-0015"]
+
+[[tag]]
+name = "table_model"
+xml = "sf:tabular-model"
+evidence = ["E-0015"]
+
+[[tag]]
+name = "grid"
+xml = "sf:grid"
+evidence = ["E-0015"]
+
+[[tag]]
+name = "columns"
+xml = "sf:columns"
+evidence = ["E-0015"]
+
+[[tag]]
+name = "rows"
+xml = "sf:rows"
+evidence = ["E-0015"]
+
+[[tag]]
+name = "grid_column"
+xml = "sf:grid-column"
+evidence = ["E-0015"]
+
+[[tag]]
+name = "grid_row"
+xml = "sf:grid-row"
+evidence = ["E-0015"]
+
+[[tag]]
+name = "datasource"
+xml = "sf:datasource"
+evidence = ["E-0015"]
+
+[[tag]]
+name = "text_cell"
+xml = "sf:t"
+evidence = ["E-0015"]
+
+[[tag]]
+name = "cell_text"
+xml = "sf:ct"
+evidence = ["E-0015"]
+
+[[tag]]
+name = "empty_cell"
+xml = "sf:g"
+evidence = ["E-0015"]
+
+[[tag]]
+name = "paragraph"
+xml = "sf:p"
+evidence = ["E-0015"]
+
+[[tag]]
+name = "line_break"
+xml = "sf:br"
+evidence = ["E-0015"]
+
+[[tag]]
+name = "tab"
+xml = "sf:tab"
+evidence = ["E-0015"]
+
+[[tag]]
+name = "text_body"
+xml = "sf:text-body"
+evidence = ["E-0015"]
+
+[[tag]]
+name = "text"
+xml = "sf:text"
+evidence = ["E-0015"]
+
+[[tag]]
+name = "property_map"
+xml = "sf:property-map"
+evidence = ["E-0015"]
+
+[[tag]]
+name = "graphic_style"
+xml = "sf:graphic-style"
+evidence = ["E-0015"]
+
+[[tag]]
+name = "graphic_style_ref"
+xml = "sf:graphic-style-ref"
+evidence = ["E-0015"]
+
+[[tag]]
+name = "paragraph_style"
+xml = "sf:paragraphstyle"
+evidence = ["E-0015"]
+
+[[tag]]
+name = "character_style"
+xml = "sf:characterstyle"
+evidence = ["E-0015"]
+
+[[tag]]
+name = "style"
+xml = "sf:style"
+evidence = ["E-0015"]
+
+[[tag]]
+name = "fill"
+xml = "sf:fill"
+evidence = ["E-0015"]
+
+[[tag]]
+name = "stroke"
+xml = "sf:stroke"
+evidence = ["E-0015"]
+
+[[tag]]
+name = "color"
+xml = "sf:color"
+evidence = ["E-0015"]
+
+[[tag]]
+name = "null"
+xml = "sf:null"
+evidence = ["E-0015"]
+
+[[tag]]
+name = "font_size"
+xml = "sf:fontSize"
+evidence = ["E-0015"]
+
+[[tag]]
+name = "font_name"
+xml = "sf:fontName"
+evidence = ["E-0015"]
+
+[[tag]]
+name = "font_color"
+xml = "sf:fontColor"
+evidence = ["E-0015"]
+
+[[tag]]
+name = "bold"
+xml = "sf:bold"
+evidence = ["E-0015"]
+
+[[tag]]
+name = "italic"
+xml = "sf:italic"
+evidence = ["E-0015"]
+
+[[tag]]
+name = "number"
+xml = "sf:number"
+evidence = ["E-0015"]
+
+[[tag]]
+name = "string"
+xml = "sf:string"
+evidence = ["E-0015"]
+
+[[attribute]]
+name = "attr_id"
+xml = "sfa:ID"
+evidence = ["E-0015"]
+
+[[attribute]]
+name = "attr_idref"
+xml = "sfa:IDREF"
+evidence = ["E-0015"]
+
+[[attribute]]
+name = "attr_x"
+xml = "sfa:x"
+evidence = ["E-0015"]
+
+[[attribute]]
+name = "attr_y"
+xml = "sfa:y"
+evidence = ["E-0015"]
+
+[[attribute]]
+name = "attr_w"
+xml = "sfa:w"
+evidence = ["E-0015"]
+
+[[attribute]]
+name = "attr_h"
+xml = "sfa:h"
+evidence = ["E-0015"]
+
+[[attribute]]
+name = "attr_angle"
+xml = "sf:angle"
+evidence = ["E-0015"]
+
+[[attribute]]
+name = "attr_curve"
+xml = "sfa:path"
+evidence = ["E-0015"]
+
+[[attribute]]
+name = "attr_file"
+xml = "sf:path"
+evidence = ["E-0015"]
+
+[[attribute]]
+name = "attr_rows"
+xml = "sf:numrows"
+evidence = ["E-0015"]
+
+[[attribute]]
+name = "attr_columns"
+xml = "sf:numcols"
+evidence = ["E-0015"]
+
+[[attribute]]
+name = "attr_width"
+xml = "sf:width"
+evidence = ["E-0015"]
+
+[[attribute]]
+name = "attr_height"
+xml = "sf:height"
+evidence = ["E-0015"]
+
+[[attribute]]
+name = "attr_cell_delta"
+xml = "sf:ct"
+evidence = ["E-0015"]
+
+[[attribute]]
+name = "attr_cell_text"
+xml = "sfa:s"
+evidence = ["E-0015"]
+
+[[attribute]]
+name = "attr_style"
+xml = "sf:style"
+evidence = ["E-0015"]
+
+[[attribute]]
+name = "attr_number"
+xml = "sfa:number"
+evidence = ["E-0015"]
+
+[[attribute]]
+name = "attr_string"
+xml = "sfa:string"
+evidence = ["E-0015"]
+
+[[attribute]]
+name = "attr_red"
+xml = "sfa:r"
+evidence = ["E-0015"]
+
+[[attribute]]
+name = "attr_green"
+xml = "sfa:g"
+evidence = ["E-0015"]
+
+[[attribute]]
+name = "attr_blue"
+xml = "sfa:b"
+evidence = ["E-0015"]
+
+[[attribute]]
+name = "attr_alpha"
+xml = "sfa:a"
+evidence = ["E-0015"]
+
+[[attribute]]
+name = "attr_scalar"
+xml = "sf:scalar"
+evidence = ["E-0015"]
+
+[[attribute]]
+name = "attr_scalar_kind"
+xml = "sf:type"
+evidence = ["E-0015"]
+
+[[tag]]
+name = "z_order"
+xml = "ls:z-order"
+evidence = ["E-0016"]
+
+[[tag]]
+name = "drawables"
+xml = "sf:drawables"
+evidence = ["E-0016"]
+
+[[tag]]
+name = "crop_geometry"
+xml = "sf:crop-geometry"
+evidence = ["E-0016"]
+
+[[tag]]
+name = "mask_source"
+xml = "sf:masking-shape-path-source"
+evidence = ["E-0016"]
+
+[[attribute]]
+name = "attr_href"
+xml = "sf:href"
+evidence = ["E-0016"]
+
+[[attribute]]
+name = "attr_resource_size"
+xml = "sf:size"
+evidence = ["E-0016"]
+
+[[attribute]]
+name = "attr_display_name"
+xml = "sf:displayname"
+evidence = ["E-0016"]
+
+[[tag]]
+name = "extent"
+xml = "sf:extent"
+evidence = ["E-0016"]
+
+[[tag]]
+name = "rect"
+xml = "sfa:rect"
+evidence = ["E-0016"]
+
+[[tag]]
+name = "alignment"
+xml = "sf:alignment"
+evidence = ["E-0020"]
+
+[[tag]]
+name = "vertical_alignment"
+xml = "sf:verticalAlignment"
+evidence = ["E-0020"]
+
+[[attribute]]
+name = "attr_ident"
+xml = "sf:ident"
+evidence = ["E-0020"]
+
+[[attribute]]
+name = "attr_parent_ident"
+xml = "sf:parent-ident"
+evidence = ["E-0020"]
+
+[[attribute]]
+name = "attr_layout_style"
+xml = "sf:layoutstyle"
+evidence = ["E-0020"]
+
+[[attribute]]
+name = "attr_autosize_h"
+xml = "can-autosize-h"
+evidence = ["E-0020"]
+
+[[attribute]]
+name = "attr_workspace_name"
+xml = "ls:workspace-name"
+evidence = ["E-0020"]
+
+[[tag]]
+name = "pattern"
+xml = "sf:pattern"
+evidence = ["E-0020"]
+
+[[attribute]]
+name = "attr_pattern_type"
+xml = "sf:type"
+evidence = ["E-0020"]
+
+[[attribute]]
+name = "attr_table_name"
+xml = "sf:name"
+evidence = ["E-0020"]
+
+[[attribute]]
+name = "attr_table_name_visible"
+xml = "sf:name-is-visible"
+evidence = ["E-0020"]
+
+[[tag]]
+name = "angle_gradient"
+xml = "sf:angle-gradient"
+evidence = ["E-0020"]
+
+[[tag]]
+name = "gradient_stops"
+xml = "sf:stops"
+evidence = ["E-0020"]
+
+[[tag]]
+name = "gradient_stop"
+xml = "sf:gradient-stop"
+evidence = ["E-0020"]
+
+[[attribute]]
+name = "attr_gradient_type"
+xml = "sf:type"
+evidence = ["E-0020"]
+
+[[attribute]]
+name = "attr_gradient_angle"
+xml = "sf:angle"
+evidence = ["E-0020"]
+
+[[attribute]]
+name = "attr_gradient_fraction"
+xml = "sf:fraction"
+evidence = ["E-0020"]
+
+[[tag]]
+name = "list_style_property"
+xml = "sf:listStyle"
+evidence = ["E-0020"]
+
+[[tag]]
+name = "list_style"
+xml = "sf:liststyle"
+evidence = ["E-0020"]
+
+[[tag]]
+name = "list_style_ref"
+xml = "sf:liststyle-ref"
+evidence = ["E-0020"]
+
+[[tag]]
+name = "list_label_types"
+xml = "sf:listLabelTypes"
+evidence = ["E-0020"]
+
+[[tag]]
+name = "value_array"
+xml = "sf:mutable-array"
+evidence = ["E-0020"]
+
+[[tag]]
+name = "label_typeinfo"
+xml = "sf:list-label-typeinfo"
+evidence = ["E-0020"]
+
+[[tag]]
+name = "label_typeinfo_ref"
+xml = "sf:list-label-typeinfo-ref"
+evidence = ["E-0020"]
+
+[[tag]]
+name = "text_label"
+xml = "sf:text-label"
+evidence = ["E-0020"]
+
+[[attribute]]
+name = "attr_label_type"
+xml = "sf:type"
+evidence = ["E-0020"]
+
+[[attribute]]
+name = "attr_label_format"
+xml = "sf:format"
+evidence = ["E-0020"]
+
+[[attribute]]
+name = "attr_restart_list"
+xml = "sf:restart-list"
+evidence = ["E-0020"]
+
+[[tag]]
+name = "cell_layout_property"
+xml = "sf:SFTCellStylePropertyLayoutStyle"
+evidence = ["E-0020"]
+
+[[tag]]
+name = "layout_style"
+xml = "sf:layoutstyle"
+evidence = ["E-0020"]
+
+[[tag]]
+name = "layout_style_ref"
+xml = "sf:layoutstyle-ref"
+evidence = ["E-0020"]
+
+[[tag]]
+name = "layout_paragraph_property"
+xml = "sf:layoutParagraphStyle"
+evidence = ["E-0020"]
+
+[[tag]]
+name = "paragraph_style_ref"
+xml = "sf:paragraphstyle-ref"
+evidence = ["E-0020"]
+
+[[attribute]]
+name = "attr_cell_style"
+xml = "sf:s"
+evidence = ["E-0020"]

@@ -1,0 +1,34 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "leafcanvas",
+  "version": "0.1.0",
+  "identifier": "dev.leafcanvas.desktop",
+  "build": {
+    "beforeDevCommand": "pwsh -NoProfile -File ../../scripts/Desktop-Frontend.ps1 -Dev",
+    "devUrl": "http://127.0.0.1:5173",
+    "beforeBuildCommand": "pwsh -NoProfile -File ../../scripts/Desktop-Frontend.ps1",
+    "frontendDist": "../../ui/dist-desktop"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [{ "label": "main", "title": "leafcanvas", "width": 1180, "height": 800, "minWidth": 640, "minHeight": 480, "dragDropEnabled": true }],
+    "security": {
+      "csp": "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: http://lcmedia.localhost lcmedia:; media-src 'self' blob: http://lcmedia.localhost lcmedia:; connect-src 'self' ipc: http://ipc.localhost http://lcmedia.localhost lcmedia:; worker-src 'self' blob:; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'",
+      "capabilities": ["main"]
+    }
+  },
+  "bundle": {
+    "active": true,
+    "useLocalToolsDir": true,
+    "targets": ["nsis"],
+    "copyright": "Copyright (c) 2026 techkwon. MIT OR Apache-2.0",
+    "resources": ["THIRD-PARTY-NOTICES.txt"],
+    "shortDescription": "기기 안에서 여는 학습지 캔버스",
+    "icon": ["icons/icon.ico", "icons/icon.png"],
+    "createUpdaterArtifacts": false,
+    "windows": {
+      "webviewInstallMode": { "type": "skip" },
+      "nsis": { "installMode": "currentUser", "languages": ["Korean"], "displayLanguageSelector": false, "compression": "lzma" }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+[package]
+name = "lc-container"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+[dependencies]
+snap = "1.1.1"
+unicode-normalization = "0.1.24"
+crc32fast = "1.4"

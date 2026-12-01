@@ -1,0 +1,43 @@
+[[message]]
+name = "reference"
+doc = "객체 참조 봉투"
+[[message.field]]
+number = 1
+wire = "varint"
+kind = "u32"
+repeated = false
+name = "id"
+doc = "참조 대상 객체 식별자"
+evidence = ["E-0003"]
+
+[[message]]
+name = "package_index"
+doc = "패키지 인덱스와 자원 목록"
+type_id = 11006
+[[message.field]]
+number = 1
+wire = "varint"
+kind = "u32"
+repeated = false
+name = "last_id"
+doc = "마지막으로 할당한 객체 식별자. 같은 성분 안 추가 시 위치 기록은 유지한다"
+evidence = ["E-0011"]
+[[message]]
+name = "asset_write"
+doc = "독립 로컬 재저장 검사에서 필수임을 확인한 새 자원 필드"
+[[message.field]]
+number = 2
+wire = "len"
+kind = "bytes"
+repeated = false
+name = "content_hash"
+doc = "자원 원본 바이트의 20바이트 SHA-1 체크섬(보안 용도 아님)"
+evidence = ["E-0011"]
+[[message.field]]
+number = 3
+wire = "len"
+kind = "string"
+repeated = false
+name = "suggested_file"
+doc = "새 자원의 ASCII 기본 파일 이름"
+evidence = ["E-0011"]

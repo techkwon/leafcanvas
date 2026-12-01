@@ -1,0 +1,24 @@
+{
+  "name": "leafcanvas-ui",
+  "private": true,
+  "version": "0.1.0",
+  "license": "UNLICENSED",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "dev:desktop": "vite --host 127.0.0.1 --mode desktop",
+    "build": "tsc --noEmit && vite build && node scripts/check-size.mjs && node scripts/check-licenses.mjs",
+    "build:desktop": "tsc --noEmit && vite build --mode desktop",
+    "test": "node --experimental-strip-types --test tests/*.test.ts"
+  },
+  "dependencies": {
+    "lucide-preact": "^0.468.0",
+    "pdfjs-dist": "^5.4.394",
+    "preact": "^10.27.2"
+  },
+  "devDependencies": {
+    "jsdom": "22.1.0",
+    "typescript": "^5.9.3",
+    "vite": "^7.2.2"
+  }
+}

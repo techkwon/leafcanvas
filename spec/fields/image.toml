@@ -1,0 +1,175 @@
+[[message]]
+name = "asset_catalog"
+doc = "이미지와 미디어 읽기 필드"
+[[message.field]]
+number = 4
+wire = "len"
+kind = "bytes"
+repeated = true
+name = "assets"
+doc = "자원 목록"
+evidence = ["E-0006"]
+
+[[message]]
+name = "asset_record"
+doc = "이미지와 미디어 읽기 필드"
+[[message.field]]
+number = 1
+wire = "varint"
+kind = "u32"
+repeated = false
+name = "id"
+doc = "데이터 식별자"
+evidence = ["E-0006"]
+[[message.field]]
+number = 4
+wire = "len"
+kind = "string"
+repeated = false
+name = "file"
+doc = "패키지 안 파일 이름"
+evidence = ["E-0006"]
+
+[[message]]
+name = "image_source"
+doc = "이미지와 미디어 읽기 필드"
+[[message.field]]
+number = 5
+wire = "len"
+kind = "ref"
+repeated = false
+name = "mask"
+doc = "마스크 객체 참조"
+evidence = ["E-0006"]
+[[message.field]]
+number = 11
+wire = "len"
+kind = "ref"
+repeated = false
+name = "data"
+doc = "원본 데이터 참조"
+evidence = ["E-0006", "E-0018"]
+[[message.field]]
+number = 12
+wire = "len"
+kind = "ref"
+repeated = false
+name = "preview"
+doc = "축소 데이터 참조"
+evidence = ["E-0006"]
+[[message.field]]
+number = 300
+wire = "len"
+kind = "bytes"
+repeated = false
+name = "web"
+doc = "웹 비디오 정보"
+evidence = ["E-0006"]
+
+[[message]]
+name = "media_source"
+doc = "이미지와 미디어 읽기 필드"
+[[message.field]]
+number = 14
+wire = "len"
+kind = "ref"
+repeated = false
+name = "data"
+doc = "재생 데이터 참조"
+evidence = ["E-0006"]
+[[message.field]]
+number = 15
+wire = "len"
+kind = "ref"
+repeated = false
+name = "poster"
+doc = "포스터 데이터 참조"
+evidence = ["E-0006"]
+
+[[message]]
+name = "web_source"
+doc = "이미지와 미디어 읽기 필드"
+[[message.field]]
+number = 1
+wire = "len"
+kind = "string"
+repeated = false
+name = "url"
+doc = "외부 주소 문자열"
+evidence = ["E-0006"]
+[[message.field]]
+number = 2
+wire = "len"
+kind = "ref"
+repeated = false
+name = "poster"
+doc = "웹 포스터 데이터 참조"
+evidence = ["E-0006"]
+
+[[message]]
+name = "mask_source"
+type_id = 3006
+doc = "이미지와 미디어 읽기 필드"
+[[message.field]]
+number = 1
+wire = "len"
+kind = "bytes"
+repeated = false
+name = "base"
+doc = "마스크 배치 봉투"
+evidence = ["E-0006"]
+[[message.field]]
+number = 2
+wire = "len"
+kind = "bytes"
+repeated = false
+name = "path"
+doc = "마스크 경로 봉투"
+evidence = ["E-0006"]
+
+
+[[message]]
+name = "image_gallery"
+doc = "이미지 객체의 갤러리 확장"
+[[message.field]]
+number = 200
+wire = "len"
+kind = "bytes"
+repeated = false
+name = "gallery"
+doc = "갤러리 목록 봉투"
+evidence = ["E-0009"]
+
+[[message]]
+name = "gallery_list"
+doc = "갤러리 그림 순서"
+[[message.field]]
+number = 1
+wire = "len"
+kind = "ref"
+repeated = true
+name = "items"
+doc = "보존할 그림 기록 참조 순서"
+evidence = ["E-0009"]
+
+[[message]]
+name = "gallery_picture"
+type_id = 623
+doc = "갤러리 그림의 데이터 참조"
+[[message.field]]
+number = 3
+wire = "len"
+kind = "ref"
+repeated = false
+name = "data"
+doc = "원본 그림 데이터 식별자"
+evidence = ["E-0009"]
+[[message.field]]
+number = 4
+wire = "len"
+kind = "ref"
+repeated = false
+name = "preview"
+doc = "축소 그림 데이터 식별자"
+evidence = ["E-0009"]
+
