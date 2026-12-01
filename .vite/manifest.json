@@ -1,6 +1,6 @@
 {
-  "_media-DKO4afH4.js": {
-    "file": "assets/media-DKO4afH4.js",
+  "_media-BuwUTzbj.js": {
+    "file": "assets/media-BuwUTzbj.js",
     "name": "media",
     "imports": [
       "index.html"
@@ -11,7 +11,7 @@
     ]
   },
   "index.html": {
-    "file": "assets/index-DRvu5WZz.js",
+    "file": "assets/index-B3oKeEii.js",
     "name": "index",
     "src": "index.html",
     "isEntry": true,
@@ -56,7 +56,7 @@
     "src": "src/assets/cozy-startup-icons.webp"
   },
   "src/editor.tsx": {
-    "file": "assets/editor-C0LsCIBZ.js",
+    "file": "assets/editor-BdeX1Hzj.js",
     "name": "editor",
     "src": "src/editor.tsx",
     "isDynamicEntry": true,
@@ -65,22 +65,22 @@
     ]
   },
   "src/print.ts": {
-    "file": "assets/print-B7y5cAFe.js",
+    "file": "assets/print-BEDOogg9.js",
     "name": "print",
     "src": "src/print.ts",
     "isDynamicEntry": true,
     "imports": [
-      "_media-DKO4afH4.js",
+      "_media-BuwUTzbj.js",
       "index.html"
     ]
   },
   "src/scene-media.ts": {
-    "file": "assets/scene-media-CLrW62z2.js",
+    "file": "assets/scene-media-CNyXJQLa.js",
     "name": "scene-media",
     "src": "src/scene-media.ts",
     "isDynamicEntry": true,
     "imports": [
-      "_media-DKO4afH4.js",
+      "_media-BuwUTzbj.js",
       "index.html"
     ]
   }
