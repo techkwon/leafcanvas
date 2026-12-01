@@ -113,7 +113,7 @@ function App() {
       if(request===reviewRequest.current)setReview({status:'failed'});
     }
   }
-  async function open(file:File) {
+  async function open(picked:File) {
     if(moveActivation.current){setError('이동 시험 준비가 끝난 뒤 파일을 열어 주세요.');return;}
     if(printActive.current){setError('인쇄가 끝난 뒤 파일을 열어 주세요.');return;}
     if(openActive.current)return;
@@ -129,8 +129,9 @@ function App() {
       if(version!==generation.current)return;
       if(!automaticMode)await loadEditor();
       if(version!==generation.current)return;
-      const value=await backend.current.open(file);
+      const value=await backend.current.open(picked);
       if(version!==generation.current) return;
+      const file=backend.current.documentFile?.()??picked;
       if(!value.sheets.length)setError('표시할 시트가 없습니다.');
       if(automaticMode) {
         try {
@@ -512,7 +513,7 @@ function App() {
           <button class="ghost" disabled={trialDisabled} onClick={()=>void startTrial('resize')}><Shapes size={18}/><span class="label">그림 크기 시험</span></button>
         </div>}
       </div>}
-      <input ref={picker} type="file" accept=".numbers,.pages,.key" hidden onChange={e=>{const file=e.currentTarget.files?.[0];if(file)receiveFile.current(file);e.currentTarget.value='';}}/>
+      <input ref={picker} type="file" accept=".numbers,.pages,.key,.zip" hidden onChange={e=>{const file=e.currentTarget.files?.[0];if(file)receiveFile.current(file);e.currentTarget.value='';}}/>
     </header>
     {editing.toolbar}
     <main><div ref={viewport} class={`viewport ${editing.tool==='select'?'select-tool':''} ${drag&&!modalOpen?'drag':''}`} aria-label="문서 캔버스" tabIndex={0} aria-busy={busy||printing||activatingMove}
@@ -545,8 +546,8 @@ function App() {
       {error&&<div role="alert" class="toast error"><CircleAlert size={18}/><span class="msg">{error}</span><button aria-label="알림 닫기" onClick={()=>setError('')}><X size={18}/></button></div>}{editing.status}
       {printNotice&&<div role="status" class="toast print-notice"><CircleAlert size={18}/><span class="msg">{printNotice}</span><button aria-label="인쇄 안내 닫기" onClick={()=>setPrintNotice('')}><X size={18}/></button></div>}
     </div>
-    {about&&<div class="modal-backdrop" onClick={e=>{if(e.target===e.currentTarget)setAbout(false);}}><section role="dialog" aria-modal="true" aria-labelledby="about-title" class="dialog about"><button class="close" aria-label="정보 닫기" onClick={()=>setAbout(false)}><X/></button><Leaf size={32}/><h2 id="about-title">leafcanvas 정보</h2><p>광고·추적·네트워크 없음</p><p>파일은 서버로 보내지 않습니다. 정적 앱 파일만 같은 출처에서 읽습니다.</p><p>Apple Numbers(.numbers) 파일을 열고 저장할 수 있는 교육용 편집기</p><p>Apple, Numbers, iWork, iCloud는 미국 및 기타 국가에서 등록된 Apple Inc.의 상표입니다. 이 제품은 Apple Inc.와 관련이 없으며 Apple의 후원이나 보증을 받지 않았습니다.</p><p>스프레드시트를 편집하고 새 파일로 저장합니다. 확인된 본문과 발표 도형의 글은 시험 편집 후 사본으로 저장할 수 있습니다. 확인된 발표는 이동 시험 후 새 .key 사본으로 저장할 수 있습니다. HEIF·JP2는 자리 표시로 보입니다.</p><small>MIT 또는 Apache-2.0 라이선스의 오픈소스입니다.</small></section></div>}
-    {keys&&<div class="modal-backdrop" onClick={e=>{if(e.target===e.currentTarget)setKeys(false);}}><section role="dialog" aria-modal="true" aria-labelledby="keys-title" class="dialog"><button class="close" aria-label="단축키 닫기" onClick={()=>setKeys(false)}><X size={20}/></button><Keyboard size={28}/><h2 id="keys-title">단축키</h2><p>객체 편집 단축키는 문서 캔버스에 초점이 있을 때 사용할 수 있습니다.</p><dl class="shortcuts"><dt>파일 열기</dt><dd><kbd>Ctrl</kbd><kbd>O</kbd></dd><dt>편집본 저장</dt><dd><kbd>Ctrl</kbd><kbd>S</kbd></dd><dt>인쇄 · PDF</dt><dd><kbd>Ctrl</kbd><kbd>P</kbd></dd><dt>실행 취소 / 다시 실행</dt><dd><kbd>Ctrl</kbd><kbd>Z</kbd> / <kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>Z</kbd></dd><dt>선택한 글 고치기</dt><dd><kbd>Enter</kbd></dd><dt>선택한 객체 삭제</dt><dd><kbd>Delete</kbd></dd><dt>글 편집 반영</dt><dd><kbd>Ctrl</kbd><kbd>Enter</kbd></dd><dt>확대 / 축소 / 화면에 맞추기</dt><dd><kbd>+</kbd><kbd>−</kbd><kbd>0</kbd></dd><dt>화면 이동</dt><dd><kbd>방향키</kbd></dd><dt>닫기 / 선택 해제</dt><dd><kbd>Esc</kbd></dd><dt>단축키 도움말</dt><dd><kbd>?</kbd></dd></dl></section></div>}
+    {about&&<div class="modal-backdrop" onClick={e=>{if(e.target===e.currentTarget)setAbout(false);}}><section role="dialog" aria-modal="true" aria-labelledby="about-title" class="dialog about"><button class="close" aria-label="정보 닫기" onClick={()=>setAbout(false)}><X/></button><Leaf size={32}/><h2 id="about-title">leafcanvas 정보</h2><p>광고·추적·네트워크 없음</p><p>파일은 서버로 보내지 않습니다. 정적 앱 파일만 같은 출처에서 읽습니다.</p><p>학습지를 기기 안에서 열고 편집하는 독립 오픈소스 교육용 도구입니다. Apple의 Numbers에서 쓰는 .numbers 파일을 열고 편집해 저장하며, .pages와 .key 파일은 보기만 지원합니다.</p><p>비공식·독립 구현입니다. 편집하기 전에 원본 파일을 따로 보관해 주세요. 보증 없이 있는 그대로 제공합니다.</p><p>Apple, Numbers, Pages, Keynote는 미국 및 기타 국가에서 등록된 Apple Inc.의 상표입니다. leafcanvas는 독립적으로 개발되었으며 Apple Inc.와 제휴 관계가 없고, Apple Inc.의 후원이나 승인을 받지 않았습니다.</p><p>스프레드시트를 편집하고 새 파일로 저장합니다. 확인된 본문과 발표 도형의 글은 시험 편집 후 사본으로 저장할 수 있습니다. 확인된 발표는 이동 시험 후 새 .key 사본으로 저장할 수 있습니다. HEIF·JP2는 자리 표시로 보입니다.</p><small>MIT 또는 Apache-2.0 라이선스의 오픈소스입니다.</small></section></div>}
+    {keys&&<div class="modal-backdrop" onClick={e=>{if(e.target===e.currentTarget)setKeys(false);}}><section role="dialog" aria-modal="true" aria-labelledby="keys-title" class="dialog"><button class="close" aria-label="단축키 닫기" onClick={()=>setKeys(false)}><X size={20}/></button><Keyboard size={28}/><h2 id="keys-title">단축키</h2><p>객체 편집 단축키는 문서 캔버스에 초점이 있을 때 사용할 수 있습니다.</p><dl class="shortcuts"><dt>파일 열기</dt><dd><kbd>Ctrl</kbd><kbd>O</kbd></dd><dt>편집본 저장</dt><dd><kbd>Ctrl</kbd><kbd>S</kbd></dd><dt>인쇄 · PDF</dt><dd><kbd>Ctrl</kbd><kbd>P</kbd></dd><dt>실행 취소 / 다시 실행</dt><dd><kbd>Ctrl</kbd><kbd>Z</kbd> / <kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>Z</kbd></dd><dt>선택한 글 고치기</dt><dd><kbd>Enter</kbd></dd><dt>선택한 객체 삭제</dt><dd><kbd>Delete</kbd></dd><dt>글 편집 반영</dt><dd><kbd>Ctrl</kbd><kbd>Enter</kbd></dd><dt>확대 / 축소 / 화면에 맞추기</dt><dd><kbd>+</kbd><kbd>−</kbd><kbd>0</kbd></dd><dt>화면 이동</dt><dd><kbd>Space</kbd> 누른 채 끌기 · <kbd>방향키</kbd></dd><dt>선택한 객체 조금 옮기기</dt><dd><kbd>방향키</kbd> · <kbd>Shift</kbd>와 함께 10배</dd><dt>닫기 / 선택 해제</dt><dd><kbd>Esc</kbd></dd><dt>단축키 도움말</dt><dd><kbd>?</kbd></dd></dl></section></div>}
     {pendingChange&&discardCopy&&<div class="modal-backdrop"><section role="dialog" aria-modal="true" aria-labelledby="discard-title" aria-describedby={pendingChange.kind==='open'?'discard-body discard-target':'discard-body'} class="dialog discard-dialog"><CircleAlert size={28}/><h2 id="discard-title">{discardCopy.title}</h2><p id="discard-body">{discardCopy.body}</p>{pendingChange.kind==='open'&&<p id="discard-target" class="discard-target">열 파일 <strong>{pendingChange.fileName}</strong></p>}<div><button onClick={()=>setPendingChange(null)}>계속 편집</button><button class="primary" onClick={()=>{const {proceed}=pendingChange;setPendingChange(null);proceed();}}>{discardCopy.action}</button></div></section></div>}
   </div>;
 }

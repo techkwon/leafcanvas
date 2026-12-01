@@ -9,7 +9,7 @@ export function browserOpenPicker() {
   return async():Promise<File|null>=>{
     const [handle]=await pick.call(window,{
       multiple:false,
-      types:[{description:'호환 문서',accept:{'application/octet-stream':['.numbers','.pages','.key']}}],
+      types:[{description:'호환 문서',accept:{'application/octet-stream':['.numbers','.pages','.key','.zip']}}],
     }).catch(error=>{
       if(error instanceof DOMException&&error.name==='AbortError')return [];
       throw error;

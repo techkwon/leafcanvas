@@ -30,7 +30,14 @@ pub struct Viewer {
 
 impl Viewer {
     pub fn open(source: Box<dyn ByteSource>, filename: &str) -> Result<Self> {
-        Self::open_document(source, filename, false)
+        let opened = lc_container::Opened::new(source, true)?;
+        let name = opened.document_path(std::path::Path::new(filename));
+        Self::open_package(
+            opened.source,
+            opened.package,
+            &name.to_string_lossy(),
+            false,
+        )
     }
 
     fn open_document(
@@ -39,6 +46,15 @@ impl Viewer {
         retain_iwa_entries: bool,
     ) -> Result<Self> {
         let package = Package::open_with_media_probe(source.as_ref())?;
+        Self::open_package(source, package, filename, retain_iwa_entries)
+    }
+
+    fn open_package(
+        source: Box<dyn ByteSource>,
+        package: Package,
+        filename: &str,
+        retain_iwa_entries: bool,
+    ) -> Result<Self> {
         let path = std::path::Path::new(filename);
         let preview = if package.format() == Format::Iwa {
             None

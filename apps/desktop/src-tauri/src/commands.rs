@@ -100,7 +100,7 @@ pub async fn desktop_pick_file(
         app.dialog()
             .file()
             .set_title("학습지 열기")
-            .add_filter("호환 문서", &["numbers", "pages", "key"])
+            .add_filter("호환 문서", &["numbers", "pages", "key", "zip"])
             .blocking_pick_file()
             .map(|p| {
                 p.into_path()
@@ -142,7 +142,7 @@ impl Desktop {
             .and_then(|s| s.to_str())
             .unwrap_or("")
             .to_ascii_lowercase();
-        if matches!(extension.as_str(), "numbers" | "pages" | "key") {
+        if matches!(extension.as_str(), "numbers" | "pages" | "key" | "zip") {
             return Ok(Some(json!(path.to_string_lossy())));
         }
         let mime = match extension.as_str() {

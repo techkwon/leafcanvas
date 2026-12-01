@@ -73,6 +73,8 @@ export class TauriBackend implements Backend {
     // This is a UI descriptor, never a copy of the on-disk document. Native
     // media/save paths below prevent it from entering Blob range operations.
     Object.defineProperty(file,'size',{value:opened.size});
+    // A ZIP around a document is shown and saved under the document's name.
+    if(opened.name!==file.name)Object.defineProperty(file,'name',{value:opened.name});
     return opened.info;
   }
   private current():string {if(!this.token)throw new Error('열린 문서가 없습니다.');return this.token;}

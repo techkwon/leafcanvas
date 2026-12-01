@@ -2,6 +2,7 @@ import type { Backend, Info, SheetSvg, PrintPage, ObjectInfo, Unsupported, Metho
 interface Session {
   worker: Worker;
   pending: Map<number, { resolve: (value: any) => void; reject: (error: Error) => void }>;
+  file?: File;
 }
 export class WasmBackend implements Backend {
   private active: Session | null = null;
@@ -27,6 +28,7 @@ export class WasmBackend implements Backend {
       const request = session.pending.get(data.id);
       if (!request) return;
       session.pending.delete(data.id);
+      if (data.file) session.file = data.file;
       if (data.error) request.reject(new Error(data.error)); else request.resolve(data.value);
     };
     worker.onerror = () => this.dispose(session);
@@ -58,6 +60,7 @@ export class WasmBackend implements Backend {
       throw error;
     }
   }
+  documentFile() { return this.active?.file ?? null; }
   info() { return this.call<Info>('info'); }
   enableKeynotePlacement(id:string) { return this.call<Info>('enableKeynotePlacement',id); }
   enableKeynoteResize(id:string) { return this.call<Info>('enableKeynoteResize',id); }

@@ -28,6 +28,8 @@ export interface Backend {
   mediaRange?(entry:number,start:number,end:number): Promise<Uint8Array>;
   openLink?(url:string): Promise<void>;
   open(file: File): Promise<Info>;
+  /** Web: the rebuilt document when the opened file was a ZIP around it. Media and save ranges refer to this file. */
+  documentFile?(): File|null;
   info(): Promise<Info>;
   enableKeynotePlacement(id:string): Promise<Info>;
   enableKeynoteResize(id:string): Promise<Info>;
@@ -46,4 +48,4 @@ export interface Backend {
 }
 export type Method = 'open' | 'info' | 'enableKeynotePlacement' | 'enableKeynoteResize' | 'enableLayoutText' | 'layoutText' | 'enableKeynoteMove' | 'sheetSvg' | 'printPage' | 'objects' | 'unsupported' | 'media' | 'tiff' | 'replay' | 'savePlan';
 export interface Request { id: number; method: Method; args: unknown[] }
-export interface Reply { id: number; value?: unknown; error?: string }
+export interface Reply { id: number; value?: unknown; error?: string; file?: File }

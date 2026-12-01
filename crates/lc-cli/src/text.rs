@@ -1,4 +1,4 @@
-use lc_container::{Error, FileSource, Package};
+use lc_container::Error;
 use serde_json::{Value, json};
 use std::{collections::BTreeSet, ffi::OsString, path::Path};
 fn cell_text(mut value: &lc_model::table::CellValue) -> lc_container::Result<Option<&str>> {
@@ -13,8 +13,9 @@ fn cell_text(mut value: &lc_model::table::CellValue) -> lc_container::Result<Opt
     Err(Error::Limit)
 }
 fn extract(path: &Path, sheet: Option<usize>) -> lc_container::Result<Value> {
-    let source = FileSource::open(path)?;
-    let package = Package::open(&source)?;
+    let opened = lc_container::Opened::path(path, false)?;
+    let path = &opened.document_path(path);
+    let (source, package) = (opened.source, opened.package);
     let doc = super::load_document(&source, &package, path)?
         .ok_or(Error::Unsupported("알 수 없는 형식"))?;
     if sheet.is_some_and(|n| n >= doc.sheets.len()) {

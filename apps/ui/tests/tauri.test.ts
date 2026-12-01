@@ -230,3 +230,12 @@ test('네이티브 그림 놓기는 일회용 티켓의 이미지와 물리 위�
  };
  await assert.rejects(backend.takeFile(),/16MB/);
 });
+test('zip으로 감싼 문서는 네이티브가 알려 준 문서 이름으로 표시하고 저장함',async()=>{
+ const m=mock(),invoke=m.bridge.core.invoke;
+ m.bridge.core.invoke=async(command,args)=>command==='desktop_pick_file'?'C:\\자체 합성\\묶음.zip' as any:command==='desktop_open'?{token:'9',revision:0,name:'묶음.numbers',size:321,info} as any:invoke(command,args);
+ const backend=new TauriBackend(m.bridge),file=(await backend.pickFile())!;
+ assert.equal(file.name,'묶음.zip');await backend.open(file);
+ assert.equal(file.name,'묶음.numbers');assert.equal(file.size,321);
+ await saveFile(file,backend);
+ assert.deepEqual(m.calls.at(-1),{command:'desktop_save',args:{token:'9',name:'묶음 - 편집본.numbers'}});
+});

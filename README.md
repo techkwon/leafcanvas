@@ -1,12 +1,13 @@
 # leafcanvas
 
-<small>Apple Numbers(.numbers) 파일을 열고 저장할 수 있는 교육용 편집기</small>
+**leafcanvas**는 학습지를 기기 안에서 열고 편집하는 독립 오픈소스 교육용 도구입니다. Apple의 Numbers에서 쓰는 `.numbers` 파일을 열고, 지원하는 항목을 편집해 `.numbers` 형식으로 저장할 수 있습니다. Pages의 `.pages` 파일과 Keynote의 `.key` 파일은 보기만 지원합니다. 파일은 사용자의 기기에서만 처리합니다.
 
-웹에서 바로 쓰기: https://techkwon.github.io/leafcanvas/ (연 파일은 기기 밖으로 보내지 않습니다)
+웹에서 바로 쓰기: https://techkwon.github.io/leafcanvas/ · [개인정보 처리방침](https://techkwon.github.io/leafcanvas/privacy.html)
 
-Apple, Numbers, iWork, iCloud는 미국 및 기타 국가에서 등록된 Apple Inc.의 상표입니다. 이 제품은 Apple Inc.와 관련이 없으며 Apple의 후원이나 보증을 받지 않았습니다.
+- 비공식·독립 구현입니다. 형식 호환이 완전하지 않을 수 있으니 **편집하기 전에 원본 파일을 따로 보관**해 주세요. 소프트웨어는 라이선스 조건에 따라 보증 없이 있는 그대로 제공합니다.
+- Apple, Numbers, Pages, Keynote, iCloud는 미국 및 기타 국가에서 등록된 Apple Inc.의 상표입니다. leafcanvas는 독립적으로 개발되었으며 Apple Inc.와 제휴 관계가 없고, Apple Inc.의 후원이나 승인을 받지 않았습니다.
 
-leafcanvas는 학습지를 기기 안에서 열고 편집하는 도구입니다. 최신 형식과 구형 XML 형식의 Numbers 문서를 지원합니다. 지원하는 객체는 이동·크기 조절·텍스트·표 셀 수정이 가능하며, 문서에 따라 글상자와 그림을 추가할 수 있습니다. 편집본이 Apple Numbers에서 그대로 열리는지는 [수동 확인 점검표](docs/verification/manual-open-checklist.md)로 확인합니다.
+최신 형식과 구형 XML 형식의 `.numbers` 문서를 지원합니다. zip으로 한 번 더 묶여 내려온 문서도 그대로 엽니다. 지원하는 객체는 이동·크기 조절·텍스트·표 셀 수정이 가능하며, 문서에 따라 글상자와 그림을 추가할 수 있습니다. 편집본이 원래 앱에서 그대로 열리는지는 [수동 확인 점검표](docs/verification/manual-open-checklist.md)로 확인합니다.
 
 ## CLI
 

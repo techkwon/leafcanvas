@@ -2,8 +2,10 @@
 pub mod iwa;
 mod package;
 mod source;
+mod unwrap;
 pub use package::{Entry, Format, Package, sniff};
 pub use source::{ByteSource, FileSource, SavePlan, Segment};
+pub use unwrap::{MAX_UNWRAPPED, Opened, Unwrapped, document_path, unwrap};
 pub use write::{EncodedEntry, StoredEntry};
 pub type Result<T> = std::result::Result<T, Error>;
 #[derive(Debug)]

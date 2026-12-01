@@ -1,5 +1,5 @@
 //! Counts-only media diagnostics; no source names, strings, or decoder errors escape.
-use lc_container::{Error, FileSource, Package, Result};
+use lc_container::{Error, Result};
 use lc_model::{Document, DrawableKind, media::MediaKind};
 use std::{collections::BTreeMap, ffi::OsString, path::PathBuf};
 
@@ -52,8 +52,9 @@ fn references(document: &Document) -> Vec<usize> {
 }
 
 fn report(path: &std::path::Path) -> Result<serde_json::Value> {
-    let source = FileSource::open(path)?;
-    let package = Package::open(&source)?;
+    let opened = lc_container::Opened::path(path, false)?;
+    let path = &opened.document_path(path);
+    let (source, package) = (opened.source, opened.package);
     let document = super::load_document(&source, &package, path)?
         .ok_or(Error::Unsupported("알 수 없는 형식"))?;
     let entries = references(&document);

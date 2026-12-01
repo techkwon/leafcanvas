@@ -1,4 +1,4 @@
-use lc_container::{Error, FileSource, Package, Result};
+use lc_container::{Error, Package, Result};
 use std::{
     collections::{BTreeMap, BTreeSet},
     ffi::OsString,
@@ -118,18 +118,15 @@ fn export(opts: &Options) -> Result<usize> {
             *previous = now;
         }
     };
-    let source = FileSource::open(&opts.input)?;
-    let package = if opts.saved_preview {
-        Package::open(&source)?
-    } else {
-        Package::open_with_media_probe(&source)?
-    };
+    let opened = lc_container::Opened::path(&opts.input, !opts.saved_preview)?;
+    let input = opened.document_path(&opts.input);
+    let (source, package) = (opened.source, opened.package);
     phase("package");
     let mut document = if opts.saved_preview {
-        lc_edit::load_saved_preview(&source, &package, &opts.input)?
+        lc_edit::load_saved_preview(&source, &package, &input)?
             .ok_or(Error::Unsupported("사용 가능한 저장된 미리보기가 없습니다"))?
     } else {
-        super::load_document(&source, &package, &opts.input)?
+        super::load_document(&source, &package, &input)?
             .ok_or(Error::Unsupported("알 수 없는 형식"))?
     };
     if opts.primary_slides {

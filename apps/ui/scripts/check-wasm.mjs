@@ -1,10 +1,12 @@
 // Execute the real generated WASM in Node with a synchronous range-reader shim.
 // This checks the ABI and CLI parity; it is NOT a browser/worker acceptance test.
-import {readFile} from 'node:fs/promises';
+import {readFile,writeFile,mkdtemp,rm} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {execFileSync} from 'node:child_process';
 import assert from 'node:assert/strict';
-import {inflateSync} from 'node:zlib';
+import {inflateSync,inflateRawSync,deflateRawSync,crc32} from 'node:zlib';
 import init,{open} from '../generated/core/lc_wasm.js';
 import initCodec,{tiff_png} from '../generated/codecs/lc_codecs.js';
 const root=new URL('../../../',import.meta.url);
@@ -36,6 +38,82 @@ for(const name of ['media.numbers','legacy-model.numbers','estimated.pages','est
   console.log(`${name}: WASM/CLI 객체 ${count}개·시트 ${info.sheets.length}개 일치, 범위읽기 ${reads}회`);
  }finally{viewer.free();}
 }
+// A document delivered inside an ordinary ZIP: the worker rebuilds it and the
+// page slices media and unchanged save ranges from the rebuilt File.
+globalThis.File=class {constructor(parts,name){this.bytes=Buffer.concat(parts.map(part=>Buffer.from(part.buffer??part,part.byteOffset??0,part.byteLength)));this.name=name;this.size=this.bytes.length;}slice(start,end){assert(start>=0&&end<=this.size);return {bytes:this.bytes.subarray(start,end)};}};
+function zipEntries(bytes){
+ const end=bytes.lastIndexOf(Buffer.from('PK','latin1'));const count=bytes.readUInt16LE(end+10);let p=bytes.readUInt32LE(end+16);const out=[];
+ for(let n=0;n<count;n++){
+  const method=bytes.readUInt16LE(p+10),packed=bytes.readUInt32LE(p+20),nameLength=bytes.readUInt16LE(p+28),extra=bytes.readUInt16LE(p+30),comment=bytes.readUInt16LE(p+32),local=bytes.readUInt32LE(p+42);
+  const name=bytes.toString('utf8',p+46,p+46+nameLength);const data=local+30+bytes.readUInt16LE(local+26)+bytes.readUInt16LE(local+28);
+  const stored=bytes.subarray(data,data+packed);out.push({name,bytes:method===8?inflateRawSync(stored):stored});p+=46+nameLength+extra+comment;
+ }
+ return out;
+}
+function zip(items){
+ const locals=[],central=[];let offset=0;
+ for(const {name,bytes} of items){
+  const title=Buffer.from(name,'utf8'),packed=deflateRawSync(bytes),head=Buffer.alloc(30);
+  head.write('PK','latin1');head.writeUInt16LE(20,4);head.writeUInt16LE(8,8);head.writeUInt16LE(0x21,12);head.writeUInt32LE(crc32(bytes),14);head.writeUInt32LE(packed.length,18);head.writeUInt32LE(bytes.length,22);head.writeUInt16LE(title.length,26);
+  const entry=Buffer.alloc(46);entry.write('PK','latin1');entry.writeUInt16LE(20,4);entry.writeUInt16LE(20,6);head.copy(entry,8,6,30);entry.writeUInt32LE(offset,42);
+  locals.push(head,title,packed);central.push(entry,title);offset+=30+title.length+packed.length;
+ }
+ const directory=Buffer.concat(central),end=Buffer.alloc(22);end.write('PK','latin1');end.writeUInt16LE(items.length,8);end.writeUInt16LE(items.length,10);end.writeUInt32LE(directory.length,12);end.writeUInt32LE(offset,16);
+ return Buffer.concat([...locals,directory,end]);
+}
+const scratch=await mkdtemp(join(tmpdir(),'lc-wasm-wrapped-'));
+try {
+ const cli=fileURLToPath(new URL('target/release/leafcanvas.exe',root));
+ for(const [name,target] of [['text.numbers',101],['media.numbers',null]]) {
+  const plain=await readFile(new URL(`fixtures/synthetic/${name}`,root));
+  const direct=open(new File([plain],name));
+  const expected=JSON.parse(direct.info());assert.equal(direct.unwrappedFile(),undefined);direct.free();
+  const junk=[{name:'__MACOSX/._x',bytes:Buffer.from('x')},{name:'.DS_Store',bytes:Buffer.from('y')}];
+  const index=zipEntries(plain).filter(item=>item.name.startsWith('Index/'));
+  const forms={
+   file:[{name:'안쪽.numbers',bytes:plain},...junk],
+   folder:[...zipEntries(plain).map(item=>({name:`안쪽.numbers/${item.name}`,bytes:item.bytes})),...junk],
+   bundle:[{name:'안쪽.numbers/Index.zip',bytes:zip(index)},...zipEntries(plain).filter(item=>!item.name.startsWith('Index/')).map(item=>({name:`안쪽.numbers/${item.name}`,bytes:item.bytes})),...junk],
+  };
+  for(const [form,items] of Object.entries(forms)) {
+   const wrapper=zip(items);
+   const viewer=open(new File([wrapper],'받은 파일.zip'));
+   try {
+    const file=viewer.unwrappedFile();
+    assert(file,'감싼 문서는 다시 만든 문서 파일을 돌려줌');assert.equal(file.name,'받은 파일.numbers');
+    if(form==='file')assert(file.bytes.equals(plain));
+    assert.deepEqual(JSON.parse(viewer.info()),expected);
+    const pictures=JSON.parse(viewer.objects(0)).filter(object=>object.source&&!object.source.compressed);
+    for(const {source} of pictures) {
+     const bytes=file.slice(source.start,source.end).bytes;
+     assert.equal(bytes.length,source.size);
+     if(source.kind==='PNG')assert.deepEqual([...bytes.subarray(0,4)],[137,80,78,71]);
+    }
+    if(name==='media.numbers')assert(pictures.length>0);
+    if(target) {
+     const ops=[{op:'SetText',id:target,text:'감싼 문서 편집',collapse_runs:true}];
+     viewer.replay(JSON.stringify(ops));
+     const saved=Buffer.concat(viewer.savePlan().map(part=>part.bytes?Buffer.from(part.bytes):file.slice(part.offset,part.offset+part.len).bytes));
+     const input=join(scratch,`${form}.zip`),output=join(scratch,`${form}.numbers`),expect=join(scratch,`${form}.json`);
+     await writeFile(input,wrapper);await writeFile(output,saved);await writeFile(expect,JSON.stringify(ops));
+     const report=JSON.parse(execFileSync(cli,['verify',input,output,'--expect',expect,'--json'],{encoding:'utf8'}));
+     assert.equal(report.L0,false);for(const level of ['L1','L2','L3'])assert.equal(report[level],true);
+     const reopened=JSON.parse(execFileSync(cli,['info',output,'--json','--redact'],{encoding:'utf8'}));
+     assert.equal(reopened['형식'],'IWA');assert.equal(reopened['감싼 형태'],undefined);
+     // An empty log restores the rebuilt original as one unchanged range.
+     viewer.replay('[]');
+     assert.deepEqual(viewer.savePlan().map(part=>[part.offset,part.len]),[[0,file.size]]);
+    }
+   } finally {viewer.free();}
+   console.log(`${name} zip(${form}): 다시 만든 문서로 열기·미디어 범위${target?'·편집 저장 L1–L3':''} 통과`);
+  }
+ }
+ const text=await readFile(new URL('fixtures/synthetic/text.numbers',root));
+ assert.throws(()=>open(new File([zip([{name:'a.numbers',bytes:text},{name:'b.numbers',bytes:text}])],'둘.zip')),/여러 개/);
+ const damaged=zip([{name:'a.numbers',bytes:text}]);damaged[50]^=0x40;
+ assert.throws(()=>open(new File([damaged],'손상.zip')),/손상/);
+ console.log('zip 안 문서 여러 개·손상: 한국어 오류로 거부');
+} finally {await rm(scratch,{recursive:true,force:true});}
 await initCodec({module_or_path:await readFile(new URL('../generated/codecs/lc_codecs_bg.wasm',import.meta.url))});
 const bytes=Buffer.alloc(124);bytes.write('II');bytes.writeUInt16LE(42,2);bytes.writeUInt32LE(8,4);bytes.writeUInt16LE(9,8);
 let offset=10;

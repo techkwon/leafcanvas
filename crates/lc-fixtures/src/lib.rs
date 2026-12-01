@@ -6,7 +6,10 @@ pub mod model;
 pub mod other_kinds;
 pub mod table;
 pub mod text;
+pub mod wrapped;
 use lc_container::{Error, Result, iwa};
+#[cfg(test)]
+mod wrapped_tests;
 #[cfg(test)]
 mod zip64_tests;
 pub struct Fixture {

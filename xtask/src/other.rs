@@ -87,7 +87,11 @@ fn cli_status(cli: &Path, path: &Path) -> Result<i32, String> {
         .ok_or_else(|| "다른 문서 info 비정상 종료".into())
 }
 
-fn refuse_edit(source: &FileSource, package: &Package, path: &Path) -> Result<(), String> {
+fn refuse_edit(
+    source: &dyn lc_container::ByteSource,
+    package: &Package,
+    path: &Path,
+) -> Result<(), String> {
     let operation = lc_edit::EditOp::Move {
         id: 0,
         dx: 1.,
@@ -166,7 +170,7 @@ fn replace_scalar(text: &str) -> Option<String> {
 }
 
 fn verify_temporary_copy(
-    source: &FileSource,
+    source: &dyn lc_container::ByteSource,
     package: &Package,
     path: &Path,
     operation: &[EditOp],
@@ -252,7 +256,7 @@ fn trial_move_operation(document: &Document, id: u64) -> Option<EditOp> {
 }
 
 fn run_trial(
-    source: &FileSource,
+    source: &dyn lc_container::ByteSource,
     package: &Package,
     path: &Path,
     document: &Document,
@@ -490,6 +494,7 @@ fn inspect(
     cli: &Path,
     experiment: Option<TrialKind>,
 ) -> Result<(i32, Counts), String> {
+    let real_path = path.to_path_buf();
     let source = FileSource::open(path).map_err(|_| "다른 문서 파일 열기 실패")?;
     // Byte-copy L0 is independent of support for the package or bare-gzip variant.
     l0(&source, sha)?;
@@ -504,8 +509,10 @@ fn inspect(
     let mut counts = Counts::default();
     let mut trial = experiment.map(|_| Ok(Trial::Unsupported));
     let package = Package::open(&source);
-    if let Ok(package) = &package {
-        counts.iwa = package.iwa_count();
+    // A document wrapped in a zip is examined the way the product opens it.
+    let opened = lc_container::Opened::path(path, false);
+    if let Ok(opened) = &opened {
+        counts.iwa = opened.package.iwa_count();
     }
     if let Some(expected) = row
         .and_then(|r| r.get("iwa"))
@@ -522,8 +529,12 @@ fn inspect(
             counts.unsupported_shape = Some(unsupported_shape(&source, package.as_ref(), path));
         }
         0 => {
-            let package = package.map_err(|_| "열린 다른 문서 패키지 오류")?;
-            let document = lc_model::document::load_with_path(&source, &package, path)
+            drop(package);
+            let opened = opened.map_err(|_| "열린 다른 문서 패키지 오류")?;
+            let model_path = opened.document_path(path);
+            let (source, package, path) = (&*opened.source, &opened.package, model_path.as_path());
+            let real_path = &real_path;
+            let document = lc_model::document::load_with_path(source, package, path)
                 .map_err(|_| "다른 문서 모델 읽기 실패")?
                 .ok_or("다른 문서 모델 누락")?;
             if document.kind == lc_model::DocumentKind::Spreadsheet || !document.estimated_view {
@@ -578,8 +589,8 @@ fn inspect(
             {
                 return Err("다른 문서 렌더링·미지원 목록 객체 누락".into());
             }
-            crate::local::check_m1(cli, path, document.sheets.len())?;
-            refuse_edit(&source, &package, path)?;
+            crate::local::check_m1(cli, real_path, document.sheets.len())?;
+            refuse_edit(source, package, path)?;
             for (key, count) in [
                 ("canvases", counts.canvases),
                 ("objects", counts.objects),
@@ -600,19 +611,19 @@ fn inspect(
             if let Some(kind) = experiment {
                 if matches!(kind, TrialKind::Text) {
                     counts.text_coverage = coverage::describe(&document);
-                    counts.table_coverage = table_coverage::describe(&source, &package, &document);
-                    counts.wire_coverage = wire_coverage::describe(&source, &package, &document);
+                    counts.table_coverage = table_coverage::describe(source, package, &document);
+                    counts.wire_coverage = wire_coverage::describe(source, package, &document);
                     if let Some(VerifiedLayout::Presentation(deck)) = &document.verified_layout
                         && !deck.slides.is_empty()
                     {
                         counts.primary_svgs = Some(crate::local::check_primary_m1(
                             cli,
-                            path,
+                            real_path,
                             deck.slides.len(),
                         )?);
                     }
                 }
-                trial = Some(run_trial(&source, &package, path, &document, kind));
+                trial = Some(run_trial(source, package, path, &document, kind));
             }
             counts.layout = document.verified_layout;
         }

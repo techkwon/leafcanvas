@@ -125,8 +125,12 @@ pub(super) fn run(args: impl Iterator<Item = OsString>) -> u8 {
         Ok(v) => v,
         Err(_) => return failure(json, 4, "input-io", "저장본 파일을 열 수 없습니다."),
     };
-    let original_package = match Package::open(&original) {
-        Ok(v) => v,
+    // A wrapped original is compared as its rebuilt single-file document.
+    let (original, original_package) = match lc_container::Opened::new(Box::new(original), false) {
+        Ok(v) => {
+            paths[0] = v.document_path(&paths[0]);
+            (v.source, v.package)
+        }
         Err(_) => return failure(json, 4, "invalid-package", "원본 문서를 읽을 수 없습니다."),
     };
     let saved_package = match Package::open(&saved) {

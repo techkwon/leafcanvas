@@ -84,23 +84,52 @@ fn error(e: Error) -> JsValue {
 #[wasm_bindgen]
 pub struct WasmViewer {
     inner: Editor,
+    unwrapped: Option<web_sys::File>,
 }
-#[wasm_bindgen]
-pub fn open(file: web_sys::File) -> std::result::Result<WasmViewer, JsValue> {
-    let filename = file.name();
+fn blob_source(file: web_sys::File) -> std::result::Result<Box<dyn ByteSource>, JsValue> {
     let source = BlobSource {
         file,
         reader: web_sys::FileReaderSync::new()
             .map_err(|_| JsValue::from_str("워커 파일 읽기를 사용할 수 없습니다"))?,
     };
     // Each FileReaderSync call has a large fixed cost; read cached blocks.
-    let source = super::cache::BlockCache::new(source).map_err(error)?;
+    Ok(Box::new(
+        super::cache::BlockCache::new(source).map_err(error)?,
+    ))
+}
+#[wasm_bindgen]
+pub fn open(file: web_sys::File) -> std::result::Result<WasmViewer, JsValue> {
+    let filename = file.name();
+    let source = blob_source(file)?;
+    let package = lc_container::Package::open_with_media_probe(source.as_ref()).map_err(error)?;
+    let Some(rebuilt) = lc_container::unwrap(source.as_ref(), &package).map_err(error)? else {
+        return Ok(WasmViewer {
+            inner: Editor::open_parsed(source, package, &filename).map_err(error)?,
+            unwrapped: None,
+        });
+    };
+    // Page code slices media and unchanged save ranges from a File. Hand the
+    // rebuilt document over as one, then release the copy in WASM memory.
+    let name = lc_container::document_path(std::path::Path::new(&filename), rebuilt.extension)
+        .to_string_lossy()
+        .into_owned();
+    let parts = js_sys::Array::of1(&js_sys::Uint8Array::from(rebuilt.bytes.as_slice()));
+    drop(rebuilt);
+    let file = web_sys::File::new_with_u8_array_sequence(parts.as_ref(), &name)
+        .map_err(|_| error(Error::Limit))?;
     Ok(WasmViewer {
-        inner: Editor::open(Box::new(source), &filename).map_err(error)?,
+        inner: Editor::open(blob_source(file.clone())?, &name).map_err(error)?,
+        unwrapped: Some(file),
     })
 }
 #[wasm_bindgen]
 impl WasmViewer {
+    /// The rebuilt single-file document when the picked file was a wrapper.
+    /// Save and media ranges refer to this file, not to the picked one.
+    #[wasm_bindgen(js_name=unwrappedFile)]
+    pub fn unwrapped_file(&self) -> Option<web_sys::File> {
+        self.unwrapped.clone()
+    }
     pub fn enable_keynote_move(&mut self) -> std::result::Result<String, JsValue> {
         self.inner
             .enable_keynote_move()

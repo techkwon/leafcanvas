@@ -306,10 +306,29 @@ pub(super) fn run(args: impl Iterator<Item = OsString>) -> u8 {
         Ok(v) => v,
         Err(_) => return failure(json, 4, "input-io", "입력 파일을 열 수 없습니다."),
     };
-    let package = match Package::open(&source) {
+    let opened = match lc_container::Opened::new(Box::new(source), false) {
         Ok(v) => v,
+        Err(lc_container::Error::Unsupported(reason)) if reason.starts_with("zip ") => {
+            return failure(
+                json,
+                3,
+                "unsupported-format",
+                "zip 안에 문서가 여러 개 있거나 구조가 달라 열 수 없습니다.",
+            );
+        }
         Err(_) => return failure(json, 4, "invalid-package", "입력 문서를 읽을 수 없습니다."),
     };
+    // The wrapper itself is never rewritten; an edited copy is a plain document.
+    if opened.wrapped() && same_path(&input, &output) {
+        return failure(
+            json,
+            5,
+            "wrapped-in-place",
+            "zip으로 감싼 문서는 제자리에 저장할 수 없습니다. -o로 새 파일을 지정해 주세요.",
+        );
+    }
+    let input = opened.document_path(&input);
+    let (source, package) = (opened.source, opened.package);
     if !matches!(package.format(), Format::Iwa | Format::LegacyXml) {
         return failure(
             json,
@@ -420,7 +439,7 @@ pub(super) fn run(args: impl Iterator<Item = OsString>) -> u8 {
 
 // Verify the staged copy and publish from the same open file handle.
 fn publish_placement(
-    source: &FileSource,
+    source: &dyn lc_container::ByteSource,
     package: &Package,
     plan: &lc_container::SavePlan,
     ops: &[EditOp],

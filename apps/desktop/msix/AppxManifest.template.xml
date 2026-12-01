@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  MSIX manifest template for the packaged full-trust desktop app.
+  scripts/Build-Msix.ps1 replaces every {{Placeholder}} (XML-escaped) and fails if one is left.
+  Identity Name / Publisher / PublisherDisplayName must be copied verbatim from
+  Partner Center > Product management > Product identity.
+-->
+<Package
+  xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+  xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+  xmlns:uap3="http://schemas.microsoft.com/appx/manifest/uap/windows10/3"
+  xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+  IgnorableNamespaces="uap uap3 rescap">
+
+  <Identity
+    Name="{{IdentityName}}"
+    Publisher="{{Publisher}}"
+    Version="{{Version}}"
+    ProcessorArchitecture="{{Architecture}}" />
+
+  <Properties>
+    <DisplayName>{{DisplayName}}</DisplayName>
+    <PublisherDisplayName>{{PublisherDisplayName}}</PublisherDisplayName>
+    <Description>{{Description}}</Description>
+    <Logo>Assets\StoreLogo.png</Logo>
+  </Properties>
+
+  <Resources>
+    <Resource Language="ko-KR" />
+  </Resources>
+
+  <Dependencies>
+    <!-- 17763 = Windows 10 1809. EntryPoint (not uap10) is used so this range stays valid. -->
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.17763.0" MaxVersionTested="10.0.26100.0" />
+  </Dependencies>
+
+  <Capabilities>
+    <rescap:Capability Name="runFullTrust" />
+  </Capabilities>
+
+  <Applications>
+    <Application Id="App" Executable="{{Executable}}" EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements
+        DisplayName="{{DisplayName}}"
+        Description="{{Description}}"
+        BackgroundColor="transparent"
+        Square150x150Logo="Assets\Square150x150Logo.png"
+        Square44x44Logo="Assets\Square44x44Logo.png" />
+      <Extensions>
+        <!-- One association per extension; Name must be lower case without spaces.
+             MultiSelectModel="Single": one process per selected file, because the
+             executable accepts exactly one path argument. -->
+        <uap:Extension Category="windows.fileTypeAssociation">
+          <uap3:FileTypeAssociation Name="leafcanvassheet" MultiSelectModel="Single">
+            <uap:DisplayName>스프레드시트 학습지 문서</uap:DisplayName>
+            <uap:SupportedFileTypes>
+              <uap:FileType>.numbers</uap:FileType>
+            </uap:SupportedFileTypes>
+          </uap3:FileTypeAssociation>
+        </uap:Extension>
+        <uap:Extension Category="windows.fileTypeAssociation">
+          <uap3:FileTypeAssociation Name="leafcanvasdocument" MultiSelectModel="Single">
+            <uap:DisplayName>글 문서 (읽기 전용 보기)</uap:DisplayName>
+            <uap:SupportedFileTypes>
+              <uap:FileType>.pages</uap:FileType>
+            </uap:SupportedFileTypes>
+          </uap3:FileTypeAssociation>
+        </uap:Extension>
+        <uap:Extension Category="windows.fileTypeAssociation">
+          <uap3:FileTypeAssociation Name="leafcanvasslides" MultiSelectModel="Single">
+            <uap:DisplayName>발표 문서 (읽기 전용 보기)</uap:DisplayName>
+            <uap:SupportedFileTypes>
+              <uap:FileType>.key</uap:FileType>
+            </uap:SupportedFileTypes>
+          </uap3:FileTypeAssociation>
+        </uap:Extension>
+      </Extensions>
+    </Application>
+  </Applications>
+</Package>

@@ -84,6 +84,20 @@ impl ByteSource for Vec<u8> {
         Ok(())
     }
 }
+impl ByteSource for Box<dyn ByteSource> {
+    fn len(&self) -> Result<u64> {
+        self.as_ref().len()
+    }
+    fn read_at(&self, offset: u64, buffer: &mut [u8]) -> Result<()> {
+        self.as_ref().read_at(offset, buffer)
+    }
+    fn read_ranges(&self, ranges: &[(u64, usize)], buffer: &mut [u8]) -> Result<()> {
+        self.as_ref().read_ranges(ranges, buffer)
+    }
+    fn prefetch(&self, ranges: &mut dyn Iterator<Item = (u64, usize)>) {
+        self.as_ref().prefetch(ranges);
+    }
+}
 #[derive(Debug, PartialEq, Eq)]
 pub enum Segment {
     CopyRange { offset: u64, len: u64 },

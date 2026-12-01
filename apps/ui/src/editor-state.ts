@@ -70,6 +70,36 @@ function useEditorState(c:EditorContext) {
       viewport.removeEventListener('compositionend',track);
     };
   },[c.viewport]);
+  // Holding the space bar pans the canvas; releasing it returns to the tool
+  // that was in use. Controls and text fields keep the key for themselves.
+  const toolNow=useRef(tool);
+  toolNow.current=tool;
+  useEffect(()=>{
+    let held:'select'|'pan'|null=null;
+    const busy=(target:EventTarget|null)=>target instanceof Element&&!!target.closest('button,input,textarea,select,a,[contenteditable],[role=dialog]');
+    const down=(event:KeyboardEvent)=>{
+      if(event.code!=='Space'||event.isComposing||event.ctrlKey||event.metaKey||event.altKey||busy(event.target))return;
+      event.preventDefault();
+      if(event.repeat||held!==null||gesture.current)return;
+      held=toolNow.current;
+      setTool('pan');
+    };
+    const release=()=>{
+      if(held===null)return;
+      const previous=held;
+      held=null;
+      setTool(previous);
+    };
+    const up=(event:KeyboardEvent)=>{if(event.code==='Space')release();};
+    window.addEventListener('keydown',down);
+    window.addEventListener('keyup',up);
+    window.addEventListener('blur',release);
+    return ()=>{
+      window.removeEventListener('keydown',down);
+      window.removeEventListener('keyup',up);
+      window.removeEventListener('blur',release);
+    };
+  },[]);
   useEffect(()=>{if(!notice)return;const timer=setTimeout(()=>setNotice(''),6500);return ()=>clearTimeout(timer);},[notice]);
   useEffect(()=>{if(c.stage.current&&c.viewport.current&&selected)setBox(selectedBox(c.stage.current,c.viewport.current,selected));else setBox(null);},[c.data,c.view,selected,version]);
   return {

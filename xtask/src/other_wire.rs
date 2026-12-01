@@ -1,5 +1,5 @@
 //! Optional numeric metadata only; no content, source identities or field values.
-use lc_container::{FileSource, Package};
+use lc_container::Package;
 use lc_model::{Document, DrawableKind, graph::Graph, layout::VerifiedLayout, text::IndexUnit};
 use lc_wire::Value;
 use serde_json::{Value as Json, json};
@@ -168,7 +168,7 @@ fn table_reference_paths(
 }
 
 pub(super) fn describe(
-    source: &FileSource,
+    source: &dyn lc_container::ByteSource,
     package: &Package,
     document: &Document,
 ) -> Option<String> {

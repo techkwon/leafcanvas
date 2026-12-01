@@ -1,7 +1,7 @@
 //! Native actor: the range-backed editor stays on one thread, never in IPC state.
 use crate::Editor;
 pub use crate::editing::SaveMode;
-use lc_container::{ByteSource, Error, FileSource, Result};
+use lc_container::{Error, FileSource, Result};
 use lc_model::media::{MediaKind, transport_type};
 use serde_json::{Value, json};
 use std::{
@@ -56,12 +56,14 @@ impl NativeService {
     pub fn open(&self, path: PathBuf) -> Result<Value> {
         self.request(move |slot, next| {
             let source = FileSource::open(&path)?;
-            let size = source.len()?;
             let name = path
                 .file_name()
                 .and_then(|n| n.to_str())
                 .ok_or(Error::Corrupt("파일 이름"))?;
             let editor = Editor::open(Box::new(source), name)?;
+            // A wrapped document reports its rebuilt name and length.
+            let name = editor.filename();
+            let size = editor.source_len()?;
             *next = next.checked_add(1).ok_or(Error::Limit)?;
             let token = next.to_string();
             let result =

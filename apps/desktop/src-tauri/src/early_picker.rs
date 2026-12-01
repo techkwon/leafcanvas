@@ -378,7 +378,7 @@ fn pick_file(owner: HWND) -> Result<Option<PathBuf>> {
         dialog.SetTitle(w!("학습지 열기"))?;
         dialog.SetFileTypes(&[COMDLG_FILTERSPEC {
             pszName: w!("호환 문서"),
-            pszSpec: w!("*.numbers;*.pages;*.key"),
+            pszSpec: w!("*.numbers;*.pages;*.key;*.zip"),
         }])?;
         dialog.SetOptions(
             dialog.GetOptions()?

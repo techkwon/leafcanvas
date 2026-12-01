@@ -139,15 +139,23 @@ export function createEditor(c:EditorContext,state:EditorState,history:History) 
     const g=gesture.current;if(!g||g.pointer!==event.pointerId)return false;
     const dx=event.clientX-g.x,dy=event.clientY-g.y;g.moved ||=Math.hypot(dx,dy)>3;
     if(g.moved){const o=c.data?.objects.find(o=>o.id===g.id);if(trialDenied(g.resize?'Resize':'Move',o)||o?.permissions?.[g.resize?'Resize':'Move'])return true;
-      const element=c.stage.current?.querySelector(`[data-lc-id="${g.id}"]`);if(element&&c.viewport.current){const b=element.getBoundingClientRect(),v=c.viewport.current.getBoundingClientRect();setBox({left:b.left-v.left+(g.resize?0:dx),top:b.top-v.top+(g.resize?0:dy),width:Math.max(12,b.width+(g.resize?dx:0)),height:Math.max(12,b.height+(g.resize?dy:0))});}}
+      const element=c.stage.current?.querySelector<SVGElement>(`[data-lc-id="${g.id}"]`);if(element&&c.viewport.current){
+        // The object follows the pointer while it is dragged; the outline is measured after that shift.
+        if(!g.resize){const [ux,uy]=screenDelta(dx,dy,c.view.scale);element.style.translate=`${ux}px ${uy}px`;}
+        const b=element.getBoundingClientRect(),v=c.viewport.current.getBoundingClientRect();setBox({left:b.left-v.left,top:b.top-v.top,width:Math.max(12,b.width+(g.resize?dx:0)),height:Math.max(12,b.height+(g.resize?dy:0))});}}
     return true;
+  }
+  function settle(id:string) {
+    // A sheet that was drawn again has new elements; one that was kept returns to its place.
+    const element=c.stage.current?.querySelector<SVGElement>(`[data-lc-id="${id}"]`);
+    if(element)element.style.translate='';
   }
   function up(event:PointerEvent) {
     const g=gesture.current;if(!g||g.pointer!==event.pointerId)return false;gesture.current=null;
-    if(disabled||operation.current)return true;
-    const o=c.data?.objects.find(o=>o.id===g.id);if(!o)return true;
+    if(disabled||operation.current){settle(g.id);return true;}
+    const o=c.data?.objects.find(o=>o.id===g.id);if(!o){settle(g.id);return true;}
     if(g.moved){if(permitted(g.resize?'Resize':'Move',o)){let [dx,dy]=screenDelta(event.clientX-g.x,event.clientY-g.y,c.view.scale);if(g.resize){const angle=(o.rotation??0)*Math.PI/180,cos=Math.cos(angle),sin=Math.sin(angle);[dx,dy]=[(cos*dx+sin*dy)*(o.flips?.[0]?-1:1),(-sin*dx+cos*dy)*(o.flips?.[1]?-1:1)];}
-      void apply([g.resize?{op:'Resize',id:g.id,w:Math.max(1,g.w+dx),h:Math.max(1,g.h+dy)}:{op:'Move',id:g.id,dx,dy}]);}}
+      void apply([g.resize?{op:'Resize',id:g.id,w:Math.max(1,g.w+dx),h:Math.max(1,g.h+dy)}:{op:'Move',id:g.id,dx,dy}]).finally(()=>settle(g.id));}else settle(g.id);}
     else if(g.cell)editCell(o,g.cell);
     else if(o.locked)c.error(refusalReason('locked'));
     return true;
@@ -160,6 +168,14 @@ export function createEditor(c:EditorContext,state:EditorState,history:History) 
     if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='z'){event.preventDefault();if(event.shiftKey)redo();else undo();}
     if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='y'){event.preventDefault();redo();}
     if((event.key==='Delete'||event.key==='Backspace')&&selected){event.preventDefault();if(permitted('Delete'))void apply([{op:'Delete',id:selected}]);}
+    const nudges:Record<string,[number,number]>={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
+    if(nudges[event.key]&&selected&&!draft&&!event.ctrlKey&&!event.metaKey&&!event.altKey){
+      // One point per press, ten with Shift; the canvas itself does not scroll then.
+      event.preventDefault();
+      const step=event.shiftKey?10:1;
+      if(!operation.current&&permitted('Move'))void apply([{op:'Move',id:selected,dx:nudges[event.key][0]*step,dy:nudges[event.key][1]*step}]);
+      return;
+    }
     if(event.key==='Enter'){
       if(draft){
         event.preventDefault();
@@ -291,5 +307,5 @@ export function createEditor(c:EditorContext,state:EditorState,history:History) 
       <div><span class="hint">Ctrl+Enter로 반영</span><button onClick={closeDraft}>취소</button><button class="primary" disabled={disabled} onClick={submit}><Check size={18}/><span class="label">반영</span></button></div>
     </section>}
   </>;
-  return {toolbar,overlay,status,dirty:hasChanges(),draftDirty,hasPendingDraft,hasChanges,isComposing,confirming:!!collapse,isWorking:()=>operation.current!==null,down,move,up,key,paste,image,save,tool,working,cancel:()=>{gesture.current=null;tick(n=>n+1);},doubleClick:(event:MouseEvent)=>{const id=hitObject(event.target),o=c.data?.objects.find(o=>o.id===id);if(!pinnedId&&!layoutText&&o&&!draft){select(o.id);editText(o);}}};
+  return {toolbar,overlay,status,dirty:hasChanges(),draftDirty,hasPendingDraft,hasChanges,isComposing,confirming:!!collapse,isWorking:()=>operation.current!==null,down,move,up,key,paste,image,save,tool,working,cancel:()=>{if(gesture.current)settle(gesture.current.id);gesture.current=null;tick(n=>n+1);},doubleClick:(event:MouseEvent)=>{const id=hitObject(event.target),o=c.data?.objects.find(o=>o.id===id);if(!pinnedId&&!layoutText&&o&&!draft){select(o.id);editText(o);}}};
 }

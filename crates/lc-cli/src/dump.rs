@@ -1,4 +1,4 @@
-use lc_container::{Error, FileSource, Format, Package, iwa};
+use lc_container::{Error, Format, iwa};
 use lc_model::graph::Graph;
 use lc_wire::Value;
 use serde_json::{Value as Json, json};
@@ -65,8 +65,8 @@ fn dump(
     field_path: &[u32],
     type_id: Option<u64>,
 ) -> lc_container::Result<Json> {
-    let source = FileSource::open(path)?;
-    let package = Package::open(&source)?;
+    let opened = lc_container::Opened::path(path, false)?;
+    let (source, package) = (opened.source, opened.package);
     if package.format() == Format::LegacyXml {
         if show
             || object.is_some()

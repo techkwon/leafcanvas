@@ -129,3 +129,21 @@ test('닫기는 기존 문서와 열기 후보를 함께 종료하고 후보 실
  assert.equal(active.terminated,true);assert.equal(candidate.terminated,true);
  await assert.rejects(backend.savePlan(),/열린 문서가 없습니다/);
 });
+
+test('zip으로 감싼 문서는 워커가 돌려준 문서 파일을 범위 기준으로 삼음', async () => {
+ const backend = new WasmBackend();
+ const picked = new File(['zip'], '묶음.zip');
+ const opening = backend.open(picked);
+ const worker = WorkerStub.all.at(-1)!;
+ const rebuilt = new File(['document'], '묶음.numbers');
+ worker.onmessage({data:{id:worker.messages[0].id,value:{objectCount:1,sheets:[]},file:rebuilt}});
+ await opening;
+ assert.equal(backend.documentFile(), rebuilt);
+
+ const plain = backend.open(new File([], '합성.numbers'));
+ WorkerStub.all.at(-1)!.reply(0, {objectCount:0,sheets:[]});
+ await plain;
+ assert.equal(backend.documentFile(), null);
+ backend.close();
+ assert.equal(backend.documentFile(), null);
+});

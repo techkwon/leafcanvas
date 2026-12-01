@@ -5,7 +5,7 @@ mod info;
 mod media_check;
 mod text;
 mod verify;
-use lc_container::{Error, FileSource, Package};
+use lc_container::{Error, Package};
 use std::{
     ffi::{OsStr, OsString},
     path::PathBuf,
@@ -213,8 +213,10 @@ fn run(args: impl Iterator<Item = OsString>) -> u8 {
         return usage();
     };
     let result = (|| -> lc_container::Result<_> {
-        let source = FileSource::open(&path)?;
-        let package = Package::open_with_media_probe(&source)?;
+        let opened = lc_container::Opened::path(&path, true)?;
+        let wrapped = opened.wrapped();
+        let path = opened.document_path(&path);
+        let (source, package) = (opened.source, opened.package);
         let media = package.media_counts(&source)?;
         let legacy = if package.format() == lc_container::Format::LegacyXml {
             Some(lc_legacy::read::open(&source, &package)?)
@@ -231,13 +233,19 @@ fn run(args: impl Iterator<Item = OsString>) -> u8 {
         } else {
             (load_document(&source, &package, &path)?, None)
         };
-        Ok((package, media, document, legacy_meta))
+        Ok((package, media, document, legacy_meta, wrapped))
     })();
     match result {
-        Ok((package, media, document, legacy_meta)) => {
+        Ok((package, media, document, legacy_meta, wrapped)) => {
             if json {
-                if info::print_json(&package, &media, document.as_ref(), legacy_meta.as_ref())
-                    .is_err()
+                if info::print_json(
+                    &package,
+                    &media,
+                    document.as_ref(),
+                    legacy_meta.as_ref(),
+                    wrapped,
+                )
+                .is_err()
                 {
                     eprintln!("정보 출력에 실패했습니다.");
                     return 4;
@@ -249,6 +257,9 @@ fn run(args: impl Iterator<Item = OsString>) -> u8 {
                     package.entries.len(),
                     package.iwa_count()
                 );
+                if wrapped {
+                    println!("감싼 형태: zip 안의 문서");
+                }
                 if let Some(d) = &document {
                     println!(
                         "문서종류: {} / 보기: {}",

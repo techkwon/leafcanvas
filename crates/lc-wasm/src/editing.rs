@@ -110,9 +110,20 @@ pub struct Editor {
     layout_text_targets: BTreeSet<u64>,
 }
 impl Editor {
+    /// A document wrapped in an ordinary ZIP is edited as its rebuilt
+    /// single-file package; saving never writes back into the wrapper.
     pub fn open(source: Box<dyn ByteSource>, filename: &str) -> lc_container::Result<Self> {
+        let opened = lc_container::Opened::new(source, true)?;
+        let name = opened.document_path(std::path::Path::new(filename));
+        Self::open_parsed(opened.source, opened.package, &name.to_string_lossy())
+    }
+    pub(crate) fn open_parsed(
+        source: Box<dyn ByteSource>,
+        package: Package,
+        filename: &str,
+    ) -> lc_container::Result<Self> {
         let original = Shared(Rc::from(source));
-        let viewer = Viewer::open_document(Box::new(original.clone()), filename, true)?;
+        let viewer = Viewer::open_package(Box::new(original.clone()), package, filename, true)?;
         let mut editor = Self {
             save: SavePlan::unchanged(original.len()?),
             original,
@@ -475,6 +486,14 @@ impl Editor {
         self.viewer = next;
         self.save = plan.save;
         Ok(json!({"info":self.info(),"creationPaths":paths}))
+    }
+    /// Document name after any wrapper was removed.
+    pub fn filename(&self) -> &str {
+        &self.filename
+    }
+    /// Length of the logical original that save ranges refer to.
+    pub fn source_len(&self) -> lc_container::Result<u64> {
+        self.original.len()
     }
     pub fn save_plan(&self) -> &SavePlan {
         &self.save

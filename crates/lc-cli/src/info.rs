@@ -7,10 +7,14 @@ pub fn print_json(
     media: &std::collections::BTreeMap<&str, usize>,
     document: Option<&Document>,
     legacy: Option<&(lc_legacy::read::DocumentKind, lc_legacy::read::Counts)>,
+    wrapped: bool,
 ) -> std::io::Result<()> {
     let stdout = std::io::stdout();
     let mut output = std::io::BufWriter::new(stdout.lock());
     let mut header = json!({"형식":package.format().label(), "항목수":package.entries.len(), "IWA수":package.iwa_count(), "미디어":media});
+    if wrapped {
+        header["감싼 형태"] = json!("zip 안의 문서");
+    }
     if let Some((kind, counts)) = legacy {
         header["문서종류"] = json!(format!("{kind:?}"));
         header["구형개수"] = json!({"시트":counts.sheets,"표":counts.tables,"도형":counts.shapes,"베지어":counts.beziers,"글저장소":counts.text_storages,"그룹":counts.groups,"이미지":counts.images,"포스트잇":counts.sticky_notes});
