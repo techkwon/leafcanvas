@@ -1,0 +1,87 @@
+{
+  "_media-DKO4afH4.js": {
+    "file": "assets/media-DKO4afH4.js",
+    "name": "media",
+    "imports": [
+      "index.html"
+    ],
+    "dynamicImports": [
+      "node_modules/pdfjs-dist/build/pdf.mjs",
+      "node_modules/pdfjs-dist/build/pdf.worker.min.mjs?url"
+    ]
+  },
+  "index.html": {
+    "file": "assets/index-DRvu5WZz.js",
+    "name": "index",
+    "src": "index.html",
+    "isEntry": true,
+    "dynamicImports": [
+      "src/editor.tsx",
+      "src/print.ts",
+      "src/scene-media.ts"
+    ],
+    "css": [
+      "assets/index-DETWX81t.css"
+    ],
+    "assets": [
+      "assets/cozy-startup-icons-DK2xTqzx.webp",
+      "assets/cozy-editor-icons-n89uwfv5.webp"
+    ]
+  },
+  "node_modules/pdfjs-dist/build/pdf.mjs": {
+    "file": "assets/pdf-B9xD6m9y.js",
+    "name": "pdf",
+    "src": "node_modules/pdfjs-dist/build/pdf.mjs",
+    "isDynamicEntry": true
+  },
+  "node_modules/pdfjs-dist/build/pdf.worker.min.mjs": {
+    "file": "assets/pdf.worker.min-iDqQPrd3.mjs",
+    "src": "node_modules/pdfjs-dist/build/pdf.worker.min.mjs"
+  },
+  "node_modules/pdfjs-dist/build/pdf.worker.min.mjs?url": {
+    "file": "assets/pdf.worker.min-Bol1FlMW.js",
+    "name": "pdf.worker.min",
+    "src": "node_modules/pdfjs-dist/build/pdf.worker.min.mjs?url",
+    "isDynamicEntry": true,
+    "assets": [
+      "assets/pdf.worker.min-iDqQPrd3.mjs"
+    ]
+  },
+  "src/assets/cozy-editor-icons.webp": {
+    "file": "assets/cozy-editor-icons-n89uwfv5.webp",
+    "src": "src/assets/cozy-editor-icons.webp"
+  },
+  "src/assets/cozy-startup-icons.webp": {
+    "file": "assets/cozy-startup-icons-DK2xTqzx.webp",
+    "src": "src/assets/cozy-startup-icons.webp"
+  },
+  "src/editor.tsx": {
+    "file": "assets/editor-C0LsCIBZ.js",
+    "name": "editor",
+    "src": "src/editor.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html"
+    ]
+  },
+  "src/print.ts": {
+    "file": "assets/print-B7y5cAFe.js",
+    "name": "print",
+    "src": "src/print.ts",
+    "isDynamicEntry": true,
+    "imports": [
+      "_media-DKO4afH4.js",
+      "index.html"
+    ]
+  },
+  "src/scene-media.ts": {
+    "file": "assets/scene-media-CLrW62z2.js",
+    "name": "scene-media",
+    "src": "src/scene-media.ts",
+    "isDynamicEntry": true,
+    "imports": [
+      "_media-DKO4afH4.js",
+      "index.html"
+    ]
+  }
+}
