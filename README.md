@@ -11,7 +11,9 @@
 
 ## CLI
 
-PowerShell에서 저장소 루트를 열고 실행합니다. 예시는 합성 학습지를 사용합니다.
+Windows용 실행 파일은 [릴리스](https://github.com/techkwon/leafcanvas/releases)에서 내려받을 수 있습니다(`leafcanvas-cli-<버전>-windows-x64.zip`, 설치 필요 없음).
+
+직접 빌드하려면 PowerShell에서 저장소 루트를 열고 실행합니다. 예시는 합성 학습지를 사용합니다.
 
 ```powershell
 $env:CARGO_BUILD_JOBS = 4
