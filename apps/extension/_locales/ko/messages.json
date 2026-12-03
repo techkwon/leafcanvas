@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "leafcanvas",
+    "description": "확장 이름. 다른 회사의 제품 이름을 넣지 않는다."
+  },
+  "extDescription": {
+    "message": "학습지(.numbers)를 브라우저 안에서 열고 고치는 오픈소스 도구입니다. .pages·.key는 보기만 됩니다. 파일은 기기 밖으로 나가지 않습니다.",
+    "description": "스토어와 확장 관리 화면의 짧은 설명(132자 이하)."
+  },
+  "actionTitle": {
+    "message": "leafcanvas 열기",
+    "description": "도구 모음 단추에 마우스를 올렸을 때 나오는 글."
+  }
+}

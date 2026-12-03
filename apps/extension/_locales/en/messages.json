@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "leafcanvas",
+    "description": "Extension name. Do not add other companies' product names."
+  },
+  "extDescription": {
+    "message": "Open and edit .numbers worksheets in your browser; view .pages and .key. Open source. Your files never leave your device.",
+    "description": "Short description for the store and the extensions page (132 characters or fewer)."
+  },
+  "actionTitle": {
+    "message": "Open leafcanvas",
+    "description": "Tooltip of the toolbar button."
+  }
+}

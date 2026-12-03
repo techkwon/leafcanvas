@@ -28,6 +28,13 @@ cargo build --release -p lc-cli
 
 `info`는 문서 정보를 가려서 보여 줍니다. `edit`은 편집본을 새 파일로 저장하고, `verify`는 원본과 저장본을 대조합니다. 편집 연산 파일이 있다면 `verify`에 `--expect <연산.json>`을 붙여 해당 변경도 검사할 수 있습니다. [저장 안전성](docs/format/write-safety.md)
 
+## AI 에이전트 스킬
+
+[`skills/leafcanvas`](skills/leafcanvas/SKILL.md)는 이 CLI를 쓰는 에이전트 스킬입니다. Claude Code, OpenAI Codex,
+Google Antigravity에서 같은 파일을 그대로 씁니다. 학습지 글 보기·표 칸 고치기·SVG 내보내기를 대화로 맡기면
+원본은 그대로 두고 새 파일로 저장한 뒤 검증합니다. 설치는 `pwsh -NoProfile -File skills/install.ps1`,
+자세한 내용은 [skills/README.md](skills/README.md)를 보세요(Windows 전용).
+
 ## 웹과 Windows
 
 - 웹에서 파일을 놓거나 열어 문서를 편집하고, 편집본을 내려받거나 PDF로 내보낼 수 있습니다. [웹 빌드와 실행](apps/ui/README.md)
